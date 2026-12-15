@@ -1,0 +1,2254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artlist • GM Mexico &amp; LATAM GTM Blueprint (2027–2029) — Cesare Villagra</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          },
+          colors: {
+            surface: {
+              bg: '#070913',
+              card: '#0f1424',
+              cardAlt: '#151c32',
+              border: 'rgba(248, 250, 252, 0.14)'
+            },
+            accent: {
+              gold: '#facc15',
+              goldSoft: 'rgba(250, 204, 21, 0.14)'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Chart.js for Interactive 2027-2029 Charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #070913;
+      color: #f8fafc;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Slide Panel Transitions */
+    .slide-panel {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+      min-height: 410px;
+    }
+    .slide-panel.is-active {
+      display: flex;
+      animation: fadeSlideIn 0.2s ease-out;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0.45; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography Helpers */
+    .s-kicker { font-size: 0.72rem; letter-spacing: 0.08em; }
+    .s-title { font-size: clamp(1.25rem, 2.2vw, 1.85rem); line-height: 1.18; }
+    .s-body { font-size: clamp(0.84rem, 1.05vw, 0.96rem); line-height: 1.48; }
+    .s-meta { font-size: 0.74rem; }
+
+    /* Custom Range Sliders */
+    input[type="range"].gtm-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #1e293b;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].gtm-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #facc15;
+      border: 2px solid #070913;
+      box-shadow: 0 0 8px rgba(250, 204, 21, 0.55);
+      cursor: pointer;
+    }
+    input[type="range"].gtm-slider::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #facc15;
+      border: 2px solid #070913;
+      cursor: pointer;
+    }
+
+    /* Draggable Splitters */
+    .h-splitter {
+      height: 10px;
+      cursor: row-resize;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(250, 204, 21, 0.08);
+      border-top: 1px solid rgba(250, 204, 21, 0.3);
+      border-bottom: 1px solid rgba(250, 204, 21, 0.3);
+      border-radius: 8px;
+      user-select: none;
+      transition: background-color 0.15s ease;
+    }
+    .h-splitter:hover { background: rgba(250, 204, 21, 0.22); }
+
+    .v-splitter {
+      width: 10px;
+      cursor: col-resize;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(250, 204, 21, 0.08);
+      border-left: 1px solid rgba(250, 204, 21, 0.3);
+      border-right: 1px solid rgba(250, 204, 21, 0.3);
+      border-radius: 8px;
+      user-select: none;
+      transition: background-color 0.15s ease;
+    }
+    .v-splitter:hover { background: rgba(250, 204, 21, 0.22); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-surface-bg text-slate-100">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-[#070913]/95 backdrop-blur-md border-b border-surface-border px-3 sm:px-5 py-2.5">
+    <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Brand & Candidate Badge -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-3 h-3 rounded-full bg-accent-gold shadow-[0_0_10px_#facc15] shrink-0"></span>
+        <span class="font-mono font-black tracking-wide text-sm sm:text-base text-white truncate">
+          ARTLIST • GM MEXICO 2027
+        </span>
+        <span class="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-lg bg-surface-card border border-surface-border text-xs font-semibold text-slate-300 shrink-0">
+          Cesare Villagra | Candidate
+        </span>
+      </div>
+
+      <!-- View Switcher Tabs -->
+      <nav class="flex flex-wrap items-center gap-1.5" aria-label="Workspace views">
+        <button
+          id="tab-deck"
+          type="button"
+          onclick="setView('deck')"
+          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border cursor-pointer transition-colors bg-accent-gold text-[#070913] border-yellow-200 shrink-0"
+        >
+          8-Slide Deck
+        </button>
+        <button
+          id="tab-sim"
+          type="button"
+          onclick="setView('sim')"
+          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border cursor-pointer transition-colors bg-surface-card hover:bg-surface-cardAlt text-slate-200 border-surface-border shrink-0"
+        >
+          GTM Simulator
+        </button>
+        <button
+          id="tab-split"
+          type="button"
+          onclick="setView('split')"
+          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border cursor-pointer transition-colors bg-surface-card hover:bg-surface-cardAlt text-slate-200 border-surface-border shrink-0"
+        >
+          Split View
+        </button>
+        <button
+          id="tab-icp"
+          type="button"
+          onclick="setView('icp')"
+          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-accent-gold/80 bg-accent-goldSoft hover:bg-accent-gold hover:text-[#070913] text-accent-gold cursor-pointer transition-colors shrink-0"
+        >
+          TAM/SAM/SOM &amp; Top ICPs
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main id="main-workspace" class="flex-1 w-full max-w-[1440px] mx-auto px-3 sm:px-5 py-3.5 flex flex-col gap-3.5">
+
+    <!-- ===================================================================== -->
+    <!-- SECTION A: 8-SLIDE EXECUTIVE DECK                                     -->
+    <!-- ===================================================================== -->
+    <section id="deck-section" class="flex flex-col gap-3 min-w-0">
+      <!-- Slide Stage Card -->
+      <div class="relative rounded-2xl bg-surface-card border border-surface-border p-4 sm:p-6 shadow-2xl">
+
+        <!-- SLIDE 1: 2027 Commercial Estimate & Cross-Border Thesis -->
+        <article data-slide="0" class="slide-panel is-active">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <div class="s-kicker font-mono uppercase text-accent-gold font-extrabold">
+                01 / 08 • 2027 COMMERCIAL ESTIMATE &amp; EXECUTIVE THESIS
+              </div>
+              <h1 class="s-title font-black text-white mt-0.5">
+                Building Artlist’s Enterprise Engine in <span class="text-accent-gold">Mexico &amp; U.S. Hispanic</span>
+              </h1>
+            </div>
+            <span class="px-3 py-1 rounded-xl bg-accent-goldSoft border border-accent-gold/40 font-mono text-xs font-extrabold text-accent-gold">
+              Bottom-Up 2027 Estimate
+            </span>
+          </div>
+
+          <!-- Top KPI Strip (Clickable $1.25M ARR for $52k Blended ACV Breakdown) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 my-auto">
+            <div
+              onclick="toggleFormulaPopover(event)"
+              title="Click to inspect the weighted $52k blended ACV formula"
+              class="relative rounded-2xl bg-[#111930] hover:border-accent-gold border-2 border-accent-gold/75 p-4 cursor-pointer transition-all shadow-lg"
+            >
+              <div class="flex items-center justify-between gap-1">
+                <span class="s-kicker font-mono uppercase text-accent-gold font-extrabold">2027 MX Base ARR</span>
+                <span class="px-2 py-0.5 rounded bg-accent-gold text-[#070913] font-mono text-[11px] font-black">
+                  ƒx $52k
+                </span>
+              </div>
+              <div class="text-2xl sm:text-3xl font-black text-white mt-1">$1.25M ARR</div>
+              <div class="s-meta text-slate-300 mt-1">24 Enterprise Clients × $52k Blended ACV</div>
+            </div>
+
+            <div class="rounded-2xl bg-[#090d1a] border border-surface-border p-4">
+              <div class="s-kicker font-mono uppercase text-emerald-300 font-extrabold">U.S. Hispanic Multiplier</div>
+              <div class="text-2xl sm:text-3xl font-black text-emerald-300 mt-1">+$400k–$600k</div>
+              <div class="s-meta text-slate-300 mt-1">5 Cross-Border Deals (~$100k ACV) via CDMX Hubs</div>
+            </div>
+
+            <div class="rounded-2xl bg-[#090d1a] border border-surface-border p-4">
+              <div class="s-kicker font-mono uppercase text-sky-300 font-extrabold">Retention &amp; Quality</div>
+              <div class="text-2xl sm:text-3xl font-black text-sky-300 mt-1">115% NRR</div>
+              <div class="s-meta text-slate-300 mt-1">8.5% Annual Churn • Multi-Seat Clearlist Contracts</div>
+            </div>
+
+            <div class="rounded-2xl bg-[#090d1a] border border-surface-border p-4">
+              <div class="s-kicker font-mono uppercase text-amber-300 font-extrabold">2027 Total SOM</div>
+              <div class="text-2xl sm:text-3xl font-black text-accent-gold mt-1">$1.75M ARR</div>
+              <div class="s-meta text-slate-300 mt-1">$1.25M MX Base + $500k U.S. Hispanic Base</div>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-accent-gold text-[#070913] px-4 py-2 text-center font-black s-body">
+            Click “$1.25M ARR (ƒx $52k)” above to view the exact bottom-up weighted ACV formula across all 5 Mexico verticals.
+          </div>
+        </article>
+
+        <!-- SLIDE 2: Why Mexico & Clearlist / IP Indemnification Wedge -->
+        <article data-slide="1" class="slide-panel">
+          <div>
+            <div class="s-kicker font-mono uppercase text-accent-gold font-extrabold">
+              02 / 08 • MARKET PROBLEM &amp; ARTLIST ENTERPRISE WEDGE
+            </div>
+            <h1 class="s-title font-black text-white mt-0.5">
+              High-Velocity Paid Video Meets <span class="text-accent-gold">Clearlist &amp; IP Indemnification</span>
+            </h1>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 my-auto">
+            <div class="rounded-2xl bg-[#090d1a] border border-surface-border p-4 space-y-2">
+              <div class="s-kicker font-mono uppercase text-rose-300 font-extrabold">1. The Enterprise Pain</div>
+              <h2 class="text-lg font-extrabold text-white">100+ Paid Videos / Month</h2>
+              <p class="s-body text-slate-300">
+                Top Mexican agencies, retail media networks, and broadcasters ship 100+ commercial assets monthly across Meta, TikTok, YouTube, and CTV—exposing brands to copyright claims, demonetization, and takedowns.
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-[#111930] border-2 border-accent-gold/70 p-4 space-y-2">
+              <div class="s-kicker font-mono uppercase text-accent-gold font-extrabold">2. The Legal &amp; Workflow Wedge</div>
+              <h2 class="text-lg font-extrabold text-white">Clearlist + IP Indemnification</h2>
+              <p class="s-body text-slate-200">
+                Enterprise procurement buys risk elimination. Artlist pairs instant YouTube/Meta Clearlist whitelisting and commercial IP indemnification with curated music, SFX, footage, and AI creation under one unified license.
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-[#090d1a] border border-surface-border p-4 space-y-2">
+              <div class="s-kicker font-mono uppercase text-emerald-300 font-extrabold">3. PLG-to-Enterprise Conversion</div>
+              <h2 class="text-lg font-extrabold text-white">Shadow Usage → MSA</h2>
+              <p class="s-body text-slate-300">
+                Convert existing individual creator and editor seats inside major CDMX agencies and brands into centralized multi-seat enterprise contracts with governance, SSO, and predictable annual billing.
+              </p>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-[#090d1a] border border-accent-gold/40 px-4 py-2 text-center font-bold text-accent-gold s-body">
+            Positioning Shift: Sell legal safety, creative velocity, and unified AI + catalog consolidation—not a standalone stock subscription.
+          </div>
+        </article>
+
+        <!-- SLIDE 3: ICP Discipline (200 Named Accounts) -->
+        <article data-slide="2" class="slide-panel">
+          <div>
+            <div class="s-kicker font-mono uppercase text-accent-gold font-extrabold">
+              03 / 08 • IDEAL CUSTOMER PROFILE (ICP) &amp; SEGMENTATION DISCIPLINE
+            </div>
+            <h1 class="s-title font-black text-white mt-0.5">
+              Strict Focus on <span class="text-accent-gold">200 Named Enterprise ICPs</span> in Mexico
+            </h1>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 my-auto">
+            <div class="rounded-2xl bg-[#090d1a] border border-surface-border p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="s-kicker font-mono uppercase text-accent-gold font-extrabold">Tier 1A • Agencies</span>
+                <span class="font-mono text-xs font-bold text-slate-300">80 Accounts</span>
+              </div>
+              <h2 class="text-lg font-extrabold text-white">Creative, Media &amp; Holding Agencies</h2>
+              <p class="s-body text-slate-300">
+                WPP (VML, Ogilvy), Publicis (Leo Burnett, Saatchi), Omnicom (BBDO, DDB), Dentsu, Havas, and top independent CDMX production houses serving multi-brand retainers.
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-[#090d1a] border border-surface-border p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="s-kicker font-mono uppercase text-emerald-300 font-extrabold">Tier 1B • Retail &amp; Media</span>
+                <span class="font-mono text-xs font-bold text-slate-300">75 Accounts</span>
+              </div>
+              <h2 class="text-lg font-extrabold text-white">Retail Media, E-Commerce &amp; Broadcast</h2>
+              <p class="s-body text-slate-300">
+                Liverpool, Mercado Libre, Coppel, Walmart Connect MX, TelevisaUnivision, TV Azteca, Claro Sports—high-frequency campaign and broadcast workflows.
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-[#090d1a] border border-surface-border p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="s-kicker font-mono uppercase text-sky-300 font-extrabold">Tier 2 • Growth Verticals</span>
+                <span class="font-mono text-xs font-bold text-slate-300">45 Accounts</span>
+              </div>
+              <h2 class="text-lg font-extrabold text-white">Fintech, Telcos, Education &amp; Tourism</h2>
+              <p class="s-body text-slate-300">
+                Nu México, BBVA, Telcel, Tec de Monterrey, Grupo Xcaret, Aeroméxico—teams scaling performance video and brand storytelling with strict compliance standards.
+              </p>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-[#111930] border border-rose-400/40 px-4 py-2 text-center font-bold text-rose-200 s-body">
+            Anti-ICP Guardrail: Solo creators &amp; 1–2 person SMBs stay in automated self-serve PLG; enterprise AEs focus exclusively on 50–100+ video/month organizations.
+          </div>
+        </article>
+
+        <!-- SLIDE 4: 2027 Commercial Funnel & Execution Milestones -->
+        <article data-slide="3" class="slide-panel">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <div class="s-kicker font-mono uppercase text-accent-gold font-extrabold">
+                04 / 08 • 2027 COMMERCIAL FUNNEL &amp; EXECUTION CADENCE
+              </div>
+              <h1 class="s-title font-black text-white mt-0.5">
+                800 MQLs → 50 POCs → <span class="text-accent-gold">24 Closed Enterprise Clients</span>
+              </h1>
+            </div>
+            <button
+              type="button"
+              onclick="openVerticalClientsPopover('all', event)"
+              class="px-3.5 py-1.5 rounded-xl bg-accent-gold hover:bg-yellow-300 text-[#070913] font-mono text-xs sm:text-sm font-black cursor-pointer shrink-0 shadow-md"
+            >
+              🎯 View 24 Target Client Examples
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 my-auto">
+            <div class="rounded-xl bg-[#090d1a] border border-surface-border p-3 text-center">
+              <div class="s-kicker font-mono text-slate-400">STAGE 1</div>
+              <div class="text-2xl font-black text-white mt-1">800</div>
+              <div class="font-bold text-xs text-accent-gold">Annual MQLs</div>
+              <div class="s-meta text-slate-400 mt-1">ABM + PLG Signals</div>
+            </div>
+            <div class="rounded-xl bg-[#090d1a] border border-surface-border p-3 text-center">
+              <div class="s-kicker font-mono text-slate-400">25% CONV</div>
+              <div class="text-2xl font-black text-white mt-1">200</div>
+              <div class="font-bold text-xs text-accent-gold">Qualified SQLs</div>
+              <div class="s-meta text-slate-400 mt-1">ICP Verified</div>
+            </div>
+            <div class="rounded-xl bg-[#090d1a] border border-surface-border p-3 text-center">
+              <div class="s-kicker font-mono text-slate-400">40% CONV</div>
+              <div class="text-2xl font-black text-white mt-1">80</div>
+              <div class="font-bold text-xs text-accent-gold">Discovery Calls</div>
+              <div class="s-meta text-slate-400 mt-1">Creative + Legal</div>
+            </div>
+            <div class="rounded-xl bg-[#111930] border border-accent-gold/60 p-3 text-center">
+              <div class="s-kicker font-mono text-accent-gold">62.5% CONV</div>
+              <div class="text-2xl font-black text-accent-gold mt-1">50</div>
+              <div class="font-bold text-xs text-white">Clearlist / AI POCs</div>
+              <div class="s-meta text-slate-300 mt-1">14-Day Workflow Trial</div>
+            </div>
+            <div class="rounded-xl bg-[#090d1a] border border-surface-border p-3 text-center">
+              <div class="s-kicker font-mono text-slate-400">60% CONV</div>
+              <div class="text-2xl font-black text-white mt-1">30</div>
+              <div class="font-bold text-xs text-accent-gold">Formal Proposals</div>
+              <div class="s-meta text-slate-400 mt-1">MSA + Indemnification</div>
+            </div>
+            <div class="rounded-xl bg-accent-gold text-[#070913] p-3 text-center">
+              <div class="s-kicker font-mono font-extrabold">80% CLOSE</div>
+              <div class="text-2xl font-black mt-1">24</div>
+              <div class="font-black text-xs">Closed MX Deals</div>
+              <div class="s-meta font-bold mt-1">$1.25M Base ARR</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div
+              onclick="openVerticalClientsPopover('Agencies', event)"
+              class="rounded-xl bg-[#090d1a] hover:border-accent-gold border border-surface-border p-3 cursor-pointer transition-colors"
+            >
+              <span class="font-mono text-xs font-extrabold text-accent-gold">H1 2027 (Q1–Q2):</span>
+              <span class="s-body text-slate-200 ml-1">Founder-led GM sales motion, convert existing PLG team accounts, run first 20 Clearlist POCs.</span>
+            </div>
+            <div
+              onclick="openVerticalClientsPopover('Media / Broadcast', event)"
+              class="rounded-xl bg-[#090d1a] hover:border-accent-gold border border-surface-border p-3 cursor-pointer transition-colors"
+            >
+              <span class="font-mono text-xs font-extrabold text-emerald-300">H2 2027 (Q3–Q4):</span>
+              <span class="s-body text-slate-200 ml-1">Onboard 2 Mexico AEs, close flagship broadcast/retail deals, and activate U.S. Hispanic cross-border accounts.</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 5: Deal Size by Vertical + Churn + NRR + Q1-Q4 Forecast 2027 (Clickable Rows) -->
+        <article data-slide="4" class="slide-panel">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <div class="s-kicker font-mono uppercase text-accent-gold font-extrabold">
+                05 / 08 • DEAL SIZE BY VERTICAL + CHURN + NRR + Q1–Q4 FORECAST (2027)
+              </div>
+              <h1 class="s-title font-black text-white mt-0.5">
+                2027 Vertical Economics (<span class="text-accent-gold">Click Any Row for Target Clients</span>)
+              </h1>
+            </div>
+            <span class="px-3 py-1 rounded-xl bg-accent-goldSoft border border-accent-gold/40 font-mono text-xs font-extrabold text-accent-gold">
+              Click Row → Target Clients
+            </span>
+          </div>
+
+          <div class="overflow-x-auto rounded-2xl border border-surface-border bg-[#090d1a] my-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-[#16203b] text-accent-gold font-mono uppercase">
+                  <th class="py-2.5 px-3">Vertical</th>
+                  <th class="py-2.5 px-3 text-center"># Clients</th>
+                  <th class="py-2.5 px-3 text-right">Avg Deal</th>
+                  <th class="py-2.5 px-3 text-right">2027 ARR</th>
+                  <th class="py-2.5 px-3 text-center">Churn</th>
+                  <th class="py-2.5 px-3 text-center">NRR</th>
+                  <th class="py-2.5 px-3 text-right">Q1→Q4 Ramp</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-white/10 font-mono">
+                <tr onclick="openVerticalClientsPopover('Agencies', event)" class="hover:bg-accent-gold/10 cursor-pointer transition-colors">
+                  <td class="py-2.5 px-3 font-sans font-bold text-white underline decoration-accent-gold/60 underline-offset-4">Agencies</td>
+                  <td class="py-2.5 px-3 text-center text-slate-200">9</td>
+                  <td class="py-2.5 px-3 text-right text-slate-200">$53k</td>
+                  <td class="py-2.5 px-3 text-right font-bold text-white">$480k</td>
+                  <td class="py-2.5 px-3 text-center text-rose-300">9%</td>
+                  <td class="py-2.5 px-3 text-center text-emerald-300">115%</td>
+                  <td class="py-2.5 px-3 text-right text-slate-300">$60k → $180k</td>
+                </tr>
+                <tr onclick="openVerticalClientsPopover('Retail / E-commerce', event)" class="hover:bg-accent-gold/10 cursor-pointer transition-colors">
+                  <td class="py-2.5 px-3 font-sans font-bold text-white underline decoration-accent-gold/60 underline-offset-4">Retail / E-commerce</td>
+                  <td class="py-2.5 px-3 text-center text-slate-200">7</td>
+                  <td class="py-2.5 px-3 text-right text-slate-200">$50k</td>
+                  <td class="py-2.5 px-3 text-right font-bold text-white">$350k</td>
+                  <td class="py-2.5 px-3 text-center text-rose-300">8%</td>
+                  <td class="py-2.5 px-3 text-center text-emerald-300">118%</td>
+                  <td class="py-2.5 px-3 text-right text-slate-300">$40k → $135k</td>
+                </tr>
+                <tr onclick="openVerticalClientsPopover('Media / Broadcast', event)" class="hover:bg-accent-gold/10 cursor-pointer transition-colors">
+                  <td class="py-2.5 px-3 font-sans font-bold text-white underline decoration-accent-gold/60 underline-offset-4">Media / Broadcast</td>
+                  <td class="py-2.5 px-3 text-center text-slate-200">3</td>
+                  <td class="py-2.5 px-3 text-right text-slate-200">$80k</td>
+                  <td class="py-2.5 px-3 text-right font-bold text-white">$240k</td>
+                  <td class="py-2.5 px-3 text-center text-emerald-300">5%</td>
+                  <td class="py-2.5 px-3 text-center text-emerald-300">125%</td>
+                  <td class="py-2.5 px-3 text-right text-slate-300">$0k → $100k</td>
+                </tr>
+                <tr onclick="openVerticalClientsPopover('Education / Tourism', event)" class="hover:bg-accent-gold/10 cursor-pointer transition-colors">
+                  <td class="py-2.5 px-3 font-sans font-bold text-white underline decoration-accent-gold/60 underline-offset-4">Education / Tourism</td>
+                  <td class="py-2.5 px-3 text-center text-slate-200">4</td>
+                  <td class="py-2.5 px-3 text-right text-slate-200">$27k</td>
+                  <td class="py-2.5 px-3 text-right font-bold text-white">$110k</td>
+                  <td class="py-2.5 px-3 text-center text-rose-300">11%</td>
+                  <td class="py-2.5 px-3 text-center text-sky-300">106%</td>
+                  <td class="py-2.5 px-3 text-right text-slate-300">$25k → $35k</td>
+                </tr>
+                <tr onclick="openVerticalClientsPopover('Fintech / Telcos', event)" class="hover:bg-accent-gold/10 cursor-pointer transition-colors">
+                  <td class="py-2.5 px-3 font-sans font-bold text-white underline decoration-accent-gold/60 underline-offset-4">Fintech / Telcos</td>
+                  <td class="py-2.5 px-3 text-center text-slate-200">1</td>
+                  <td class="py-2.5 px-3 text-right text-slate-200">$70k</td>
+                  <td class="py-2.5 px-3 text-right font-bold text-white">$70k</td>
+                  <td class="py-2.5 px-3 text-center text-emerald-300">7%</td>
+                  <td class="py-2.5 px-3 text-center text-emerald-300">118%</td>
+                  <td class="py-2.5 px-3 text-right text-slate-300">$0k → $40k</td>
+                </tr>
+                <tr onclick="openVerticalClientsPopover('all', event)" class="bg-accent-gold text-[#070913] font-black cursor-pointer">
+                  <td class="py-2.5 px-3 font-sans">TOTAL (2027)</td>
+                  <td class="py-2.5 px-3 text-center">24</td>
+                  <td class="py-2.5 px-3 text-right">$52k</td>
+                  <td class="py-2.5 px-3 text-right">$1.25M</td>
+                  <td class="py-2.5 px-3 text-center">8.5%</td>
+                  <td class="py-2.5 px-3 text-center">115%</td>
+                  <td class="py-2.5 px-3 text-right">$125k → $490k</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="s-meta font-mono text-slate-300 text-center">
+            Quarterly New ARR Pacing (2027): Q1 $125k • Q2 $265k • Q3 $370k • Q4 $490k = $1.25M Mexico Base ARR
+          </div>
+        </article>
+
+        <!-- SLIDE 6: Multi-Year Expansion & Lean Hiring Roadmap (2027-2029) -->
+        <article data-slide="5" class="slide-panel">
+          <div>
+            <div class="s-kicker font-mono uppercase text-accent-gold font-extrabold">
+              06 / 08 • MULTI-YEAR REGIONAL ROADMAP &amp; LEAN HEADCOUNT DISCIPLINE (2027–2029)
+            </div>
+            <h1 class="s-title font-black text-white mt-0.5">
+              Prove Mexico First in 2027, Then Scale <span class="text-accent-gold">LATAM &amp; Brazil</span> in 2028–2029
+            </h1>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 my-auto">
+            <div class="rounded-2xl bg-[#111930] border-2 border-accent-gold/70 p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="s-kicker font-mono uppercase text-accent-gold font-extrabold">2027 • Beachhead</span>
+                <span class="font-mono text-xs font-black text-white">$1.75M ARR</span>
+              </div>
+              <h2 class="text-lg font-extrabold text-white">Mexico + U.S. Hispanic</h2>
+              <ul class="s-body text-slate-200 space-y-1 list-disc list-inside">
+                <li><strong>Q1–Q2:</strong> GM Mexico &amp; US Hispanic leads founder-style enterprise sales &amp; POCs.</li>
+                <li><strong>Q3–Q4:</strong> Add <strong>+2 Mexico AEs</strong> once POC-to-Close velocity is validated.</li>
+                <li>Deliver $1.25M MX Base + $500k USH ARR.</li>
+              </ul>
+            </div>
+
+            <div class="rounded-2xl bg-[#090d1a] border border-surface-border p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="s-kicker font-mono uppercase text-sky-300 font-extrabold">2028 • Regional Scale</span>
+                <span class="font-mono text-xs font-black text-sky-300">$3.50M ARR</span>
+              </div>
+              <h2 class="text-lg font-extrabold text-white">4 MX AEs + Spanish LATAM + Brazil</h2>
+              <ul class="s-body text-slate-300 space-y-1 list-disc list-inside">
+                <li><strong>Q1–Q2:</strong> Hold 2 MX AEs; launch <strong>+2 Spanish LATAM AEs</strong> (Colombia/Chile/Argentina), <strong>+1 Brazil AE</strong>, and <strong>+1 LATAM &amp; Brazil Marketing Leader</strong>.</li>
+                <li><strong>Q3:</strong> Add <strong>+2 MX AEs</strong> (4 MX AEs total).</li>
+              </ul>
+            </div>
+
+            <div class="rounded-2xl bg-[#090d1a] border border-surface-border p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="s-kicker font-mono uppercase text-emerald-300 font-extrabold">2029 • Compounding</span>
+                <span class="font-mono text-xs font-black text-emerald-300">$6.99M ARR</span>
+              </div>
+              <h2 class="text-lg font-extrabold text-white">Full Americas Enterprise Engine</h2>
+              <ul class="s-body text-slate-300 space-y-1 list-disc list-inside">
+                <li>Hold lean 8-IC structure (4 MX AEs + 2 Spanish LATAM AEs + 1 Brazil AE + 1 Marketing Leader).</li>
+                <li>Multi-year renewals + 115–123% NRR drive high ARR-per-FTE operating leverage.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-[#090d1a] border border-surface-border px-4 py-2 text-center font-bold text-slate-200 s-body">
+            Capital Discipline: Zero premature headcount—every AE tranche unlocks only after pipeline coverage and NRR milestones are met.
+          </div>
+        </article>
+
+        <!-- SLIDE 7: U.S. Hispanic Cross-Border Bridge -->
+        <article data-slide="6" class="slide-panel">
+          <div>
+            <div class="s-kicker font-mono uppercase text-accent-gold font-extrabold">
+              07 / 08 • U.S. HISPANIC CROSS-BORDER MULTIPLIER (CDMX → USA)
+            </div>
+            <h1 class="s-title font-black text-white mt-0.5">
+              Capturing <span class="text-accent-gold">+$400k–$600k USD ARR</span> via Mexico City Production Hubs
+            </h1>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 my-auto">
+            <div class="rounded-2xl bg-[#090d1a] border border-surface-border p-4 space-y-2">
+              <div class="s-kicker font-mono uppercase text-accent-gold font-extrabold">Production Reality</div>
+              <h2 class="text-lg font-extrabold text-white">Made in CDMX, Aired in the U.S.</h2>
+              <p class="s-body text-slate-300">
+                Over 60% of the U.S. Hispanic audience is of Mexican heritage. Major U.S. advertisers and multicultural agencies produce bilingual campaigns in Mexico City for U.S. distribution.
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-[#090d1a] border border-surface-border p-4 space-y-2">
+              <div class="s-kicker font-mono uppercase text-sky-300 font-extrabold">U.S. Broadcast Compliance</div>
+              <h2 class="text-lg font-extrabold text-white">Strict U.S. IP Indemnification</h2>
+              <p class="s-body text-slate-300">
+                U.S. networks (TelevisaUnivision, Telemundo, Estrella Media) and CTV platforms enforce strict music/footage clearance—driving $80k–$120k USD enterprise contracts.
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-[#111930] border-2 border-accent-gold/70 p-4 space-y-2">
+              <div class="s-kicker font-mono uppercase text-emerald-300 font-extrabold">2027 Cross-Border Target</div>
+              <h2 class="text-lg font-extrabold text-white">5 Deals × $100k Avg ACV</h2>
+              <p class="s-body text-slate-200">
+                Direct executive relationships across CDMX and Houston/Miami allow us to close 5 cross-border USD contracts in 2027 without adding a separate U.S. sales office.
+              </p>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-accent-gold text-[#070913] px-4 py-2 text-center font-black s-body">
+            Cross-Border Multiplier: +$400k to +$600k incremental ARR on top of $1.25M Mexico base via CDMX hubs &amp; Clearlist/IP indemnification.
+          </div>
+        </article>
+
+        <!-- SLIDE 8: 3-Scenario Forecasted ARR (2027–2029) + Interactive NRR & Cumulative ARR -->
+        <article data-slide="7" class="slide-panel">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <div class="s-kicker font-mono uppercase text-accent-gold font-extrabold">
+                08 / 08 • 3-SCENARIO FORECASTED ARR (2027–2029) • NRR &amp; CUMULATIVE ARR
+              </div>
+              <h1 class="s-title font-black text-white mt-0.5">
+                3-Scenario ARR Forecast &amp; <span class="text-accent-gold">NRR / Cumulative ARR</span> (2027–2029)
+              </h1>
+            </div>
+
+            <button
+              type="button"
+              onclick="openNrrCumPopover(event)"
+              class="px-3.5 py-1.5 rounded-xl bg-accent-gold hover:bg-yellow-300 text-[#070913] font-mono text-xs sm:text-sm font-black border border-yellow-200 cursor-pointer shrink-0 shadow-md"
+            >
+              📊 Click for NRR &amp; Cumulative ARR Window
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 my-auto items-stretch">
+            <!-- Left Chart: 3 Scenarios Forecasted ARR (2027, 2028, 2029) -->
+            <div class="lg:col-span-7 rounded-2xl bg-[#090d1a] border border-surface-border p-3.5 flex flex-col justify-between min-w-0">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <span class="s-kicker font-mono uppercase text-accent-gold font-extrabold">
+                  Forecasted ARR ($M) — Conservative (80%) • Base (100%) • Upside (120%)
+                </span>
+                <span class="s-meta font-mono text-slate-300">2027 – 2029</span>
+              </div>
+              <div class="relative w-full h-[215px] sm:h-[240px]">
+                <canvas id="canvasSlide8Scenarios"></canvas>
+              </div>
+            </div>
+
+            <!-- Right Chart: Clickable NRR (%) & Cumulative ARR ($M) Each Year -->
+            <div
+              onclick="openNrrCumPopover(event)"
+              title="Click anywhere on this card or chart to open the NRR & Cumulative ARR window"
+              class="lg:col-span-5 rounded-2xl bg-[#111930] hover:border-accent-gold border-2 border-accent-gold/65 p-3.5 flex flex-col justify-between min-w-0 cursor-pointer transition-colors"
+            >
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <span class="s-kicker font-mono uppercase text-emerald-300 font-extrabold underline decoration-dotted underline-offset-4">
+                  NRR (%) &amp; Cumulative ARR ($M) — Click to Expand
+                </span>
+                <span class="px-2 py-0.5 rounded bg-accent-goldSoft text-accent-gold font-mono text-xs font-black">
+                  CLICK POPUP
+                </span>
+              </div>
+              <div class="relative w-full h-[215px] sm:h-[240px]">
+                <canvas id="canvasSlide8NrrCum"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-accent-gold text-[#070913] px-4 py-1.5 text-center font-black s-body">
+            Click the NRR &amp; Cumulative ARR chart or button to inspect annual retention compounding and cumulative ARR across 2027–2029.
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Slide Controls & Speaker Talking Points Bar -->
+      <div class="rounded-2xl bg-surface-card border border-surface-border px-4 py-3 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+        <!-- Speaker Notes -->
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-accent-goldSoft text-accent-gold font-mono text-xs font-black">
+              SPEAKER NOTES
+            </span>
+            <span id="talking-slide-label" class="font-mono text-xs font-bold text-slate-400">Slide 1 / 8</span>
+          </div>
+          <p id="talking-points-text" class="text-xs sm:text-sm text-slate-200 mt-1 leading-relaxed"></p>
+        </div>
+
+        <!-- Prev / Pills / Next -->
+        <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onclick="prevSlide()"
+            aria-label="Previous slide"
+            class="px-3 py-1.5 rounded-lg text-sm font-bold bg-surface-cardAlt hover:bg-slate-700 text-slate-200 border border-surface-border cursor-pointer whitespace-nowrap"
+          >
+            ← Prev
+          </button>
+
+          <div id="slide-number-pills" class="flex flex-wrap items-center gap-1" role="group" aria-label="Slide selector 1 to 8"></div>
+
+          <button
+            type="button"
+            onclick="nextSlide()"
+            aria-label="Next slide"
+            class="px-3 py-1.5 rounded-lg text-sm font-black bg-accent-gold hover:bg-yellow-300 text-[#070913] cursor-pointer whitespace-nowrap"
+          >
+            Next →
+          </button>
+
+          <span id="slide-counter-badge" class="ml-1.5 font-mono text-sm font-extrabold text-accent-gold whitespace-nowrap">
+            Slide 1 / 8
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN VERTICAL SPLITTER (VISIBLE IN SPLIT VIEW: DECK LEFT | GTM RIGHT) -->
+    <div
+      id="main-split-v-splitter"
+      class="hidden v-splitter"
+      title="Drag left/right to resize Slides (Left) vs. GTM Simulator (Right) — double-click to reset 50/50"
+    >
+      <span class="h-14 w-1 rounded-full bg-accent-gold/85"></span>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION B: INTERACTIVE GTM SIMULATOR (WITH HORIZONTAL & VERTICAL SPLITS) -->
+    <!-- ===================================================================== -->
+    <section id="sim-section" class="hidden flex-col gap-3 min-w-0">
+      <!-- Upper Zone (Resizable via Horizontal Splitter) -->
+      <div id="sim-top-zone" class="flex flex-col gap-3 overflow-y-auto" style="max-height: 290px;">
+        <!-- Single Scenario Selector Header -->
+        <div class="rounded-2xl bg-surface-card border border-surface-border p-4 flex flex-col gap-3">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div>
+              <div class="s-kicker font-mono uppercase text-accent-gold font-extrabold">
+                2027 BASE • 2028 &amp; 2029 MULTI-YEAR MEXICO + U.S. HISPANIC GTM SIMULATOR
+              </div>
+              <h2 class="text-xl sm:text-2xl font-black text-white mt-0.5">
+                Mexico + U.S. Hispanic &amp; Regional <span class="text-accent-gold">GTM Forecast (2027–2029)</span>
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
+                Simulate target account scale, funnel conversions, ACV, NRR, churn, U.S. Hispanic deals, and 2028–2029 YoY growth.
+              </p>
+            </div>
+
+            <!-- Single Scenario Buttons Row -->
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button
+                id="preset-base"
+                type="button"
+                onclick="applyScenario('base')"
+                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black border cursor-pointer transition-colors bg-accent-gold text-[#070913] border-yellow-200"
+              >
+                Base Case ($1.25M + Cross-Border • 100% YoY)
+              </button>
+              <button
+                id="preset-conservative"
+                type="button"
+                onclick="applyScenario('conservative')"
+                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold border cursor-pointer transition-colors bg-surface-cardAlt hover:bg-slate-800 text-slate-200 border-surface-border"
+              >
+                Conservative ($850k Base • 80% YoY)
+              </button>
+              <button
+                id="preset-upside"
+                type="button"
+                onclick="applyScenario('upside')"
+                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold border cursor-pointer transition-colors bg-surface-cardAlt hover:bg-slate-800 text-emerald-300 border-surface-border"
+              >
+                Media Upside ($1.7M+ • 120% YoY)
+              </button>
+            </div>
+          </div>
+
+          <!-- Lean Hiring Plan Strip -->
+          <div class="rounded-xl bg-[#090d1a] border border-surface-border px-3.5 py-2 text-xs font-mono text-slate-300">
+            <span class="text-accent-gold font-extrabold">Lean Hiring Plan:</span>
+            2027 Q3–Q4 +2 MX AEs → 2028 Q1–Q2 hold 2 MX AEs, Q3 +2 MX AEs (4 MX AEs through 2029) + 2 Spanish LATAM AEs + 1 Brazil AE + 1 LATAM &amp; Brazil Marketing Leader.
+          </div>
+        </div>
+
+        <!-- 6 KPI Summary Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+          <div class="rounded-2xl bg-surface-card border border-surface-border p-3.5">
+            <div class="s-kicker font-mono text-slate-400 font-bold">2027 MX BASE ARR</div>
+            <div id="kpi-mx-arr" class="text-2xl font-black text-white mt-0.5">$1.25M</div>
+            <div id="kpi-mx-clients" class="s-meta text-slate-300 mt-0.5">24.0 Closed Clients</div>
+          </div>
+
+          <div class="rounded-2xl bg-surface-card border border-surface-border p-3.5">
+            <div class="s-kicker font-mono text-slate-400 font-bold">U.S. HISPANIC ARR</div>
+            <div id="kpi-ush-arr" class="text-2xl font-black text-accent-gold mt-0.5">+$500k</div>
+            <div id="kpi-ush-deals" class="s-meta text-slate-300 mt-0.5">5 Cross-Border Deals</div>
+          </div>
+
+          <div class="rounded-2xl bg-[#111930] border-2 border-accent-gold/75 p-3.5">
+            <div class="s-kicker font-mono text-accent-gold font-extrabold">TOTAL 2027 ARR</div>
+            <div id="kpi-total-arr" class="text-2xl font-black text-accent-gold mt-0.5">$1.75M</div>
+            <div id="kpi-net-retained" class="s-meta text-emerald-300 font-bold mt-0.5">Net Retained: $2.01M</div>
+          </div>
+
+          <div class="rounded-2xl bg-surface-card border border-surface-border p-3.5">
+            <div class="s-kicker font-mono text-slate-400 font-bold">2028 PROJECTED ARR</div>
+            <div id="kpi-2028-arr" class="text-2xl font-black text-sky-300 mt-0.5">$3.50M</div>
+            <div id="kpi-2028-yoy" class="s-meta text-emerald-300 mt-0.5">+100% YoY Growth</div>
+          </div>
+
+          <div class="rounded-2xl bg-surface-card border border-surface-border p-3.5">
+            <div class="s-kicker font-mono text-slate-400 font-bold">2029 PROJECTED ARR</div>
+            <div id="kpi-2029-arr" class="text-2xl font-black text-emerald-300 mt-0.5">$6.99M</div>
+            <div id="kpi-2029-yoy" class="s-meta text-emerald-300 mt-0.5">+100% YoY Growth</div>
+          </div>
+
+          <div class="rounded-2xl bg-surface-card border border-surface-border p-3.5">
+            <div class="s-kicker font-mono text-slate-400 font-bold">ACTIVE PIPELINE</div>
+            <div id="kpi-pipeline" class="text-2xl font-black text-white mt-0.5">$6.07M</div>
+            <div id="kpi-winrate" class="s-meta text-slate-300 mt-0.5">MQL→Close: 3.00%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Horizontal Splitter Below KPI Rectangles -->
+      <div
+        id="sim-h-splitter"
+        class="h-splitter"
+        title="Drag up/down to resize top KPI panel vs. bottom workspace (double-click to reset)"
+      >
+        <span class="w-12 h-1 rounded-full bg-accent-gold/80"></span>
+      </div>
+
+      <!-- Lower Split Workspace: Left Variables | Vertical Splitter | Right Results -->
+      <div id="sim-bottom-workspace" class="flex flex-col lg:flex-row items-stretch gap-2.5 min-h-[480px]">
+        <!-- Left Pane: Adjustable Model Variables -->
+        <div
+          id="sim-left-pane"
+          style="width: 39%;"
+          class="w-full lg:w-[39%] rounded-2xl bg-surface-card border border-surface-border p-4 flex flex-col justify-between gap-3 overflow-y-auto max-h-[640px]"
+        >
+          <div class="flex items-center justify-between border-b border-surface-border pb-2">
+            <h3 class="text-base sm:text-lg font-black text-white">Adjustable Model Variables</h3>
+            <span class="font-mono text-xs font-extrabold text-accent-gold">LIVE 2027–2029</span>
+          </div>
+
+          <div class="space-y-3 text-xs sm:text-sm">
+            <!-- Target Accounts -->
+            <div>
+              <div class="flex justify-between font-bold">
+                <span class="text-slate-200">Target Accounts (Mexico)</span>
+                <span id="val-accounts" class="font-mono text-accent-gold">200</span>
+              </div>
+              <input id="inp-accounts" type="range" min="100" max="400" step="10" value="200" class="gtm-slider mt-1" oninput="recalcModel()" />
+              <div class="flex justify-between text-[11px] font-mono text-slate-400 mt-0.5">
+                <span>Account scale factor (vs. 200 base)</span>
+                <span id="val-scale-factor">1.00x</span>
+              </div>
+            </div>
+
+            <!-- Annual MQLs -->
+            <div>
+              <div class="flex justify-between font-bold">
+                <span class="text-slate-200">Annual MQLs (2027)</span>
+                <span id="val-mqls" class="font-mono text-accent-gold">800</span>
+              </div>
+              <input id="inp-mqls" type="range" min="400" max="1600" step="25" value="800" class="gtm-slider mt-1" oninput="recalcModel()" />
+            </div>
+
+            <!-- MQL->SQL & SQL->Disc -->
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <div class="flex justify-between font-bold">
+                  <span class="text-slate-200">MQL → SQL %</span>
+                  <span id="val-mql-sql" class="font-mono text-accent-gold">25.0%</span>
+                </div>
+                <input id="inp-mql-sql" type="range" min="10" max="45" step="0.5" value="25" class="gtm-slider mt-1" oninput="recalcModel()" />
+              </div>
+              <div>
+                <div class="flex justify-between font-bold">
+                  <span class="text-slate-200">SQL → Discovery %</span>
+                  <span id="val-sql-disc" class="font-mono text-accent-gold">40.0%</span>
+                </div>
+                <input id="inp-sql-disc" type="range" min="20" max="70" step="1" value="40" class="gtm-slider mt-1" oninput="recalcModel()" />
+              </div>
+            </div>
+
+            <!-- Disc->POC, POC->Prop, Prop->Close -->
+            <div class="grid grid-cols-3 gap-2.5">
+              <div>
+                <div class="flex justify-between font-bold">
+                  <span class="text-slate-200">Disc→POC</span>
+                  <span id="val-disc-poc" class="font-mono text-accent-gold">62.5%</span>
+                </div>
+                <input id="inp-disc-poc" type="range" min="30" max="85" step="0.5" value="62.5" class="gtm-slider mt-1" oninput="recalcModel()" />
+              </div>
+              <div>
+                <div class="flex justify-between font-bold">
+                  <span class="text-slate-200">POC→Prop</span>
+                  <span id="val-poc-prop" class="font-mono text-accent-gold">60.0%</span>
+                </div>
+                <input id="inp-poc-prop" type="range" min="30" max="85" step="1" value="60" class="gtm-slider mt-1" oninput="recalcModel()" />
+              </div>
+              <div>
+                <div class="flex justify-between font-bold">
+                  <span class="text-slate-200">Prop→Close</span>
+                  <span id="val-prop-close" class="font-mono text-emerald-300">80.0%</span>
+                </div>
+                <input id="inp-prop-close" type="range" min="40" max="95" step="1" value="80" class="gtm-slider mt-1" oninput="recalcModel()" />
+              </div>
+            </div>
+
+            <!-- MX ACV, NRR, Churn -->
+            <div class="grid grid-cols-3 gap-2.5">
+              <div>
+                <div class="flex justify-between font-bold">
+                  <span class="text-slate-200">MX ACV ($k)</span>
+                  <span id="val-mx-acv" class="font-mono text-accent-gold">$52k</span>
+                </div>
+                <input id="inp-mx-acv" type="range" min="30" max="90" step="1" value="52" class="gtm-slider mt-1" oninput="recalcModel()" />
+              </div>
+              <div>
+                <div class="flex justify-between font-bold">
+                  <span class="text-slate-200">NRR %</span>
+                  <span id="val-nrr" class="font-mono text-emerald-300">115%</span>
+                </div>
+                <input id="inp-nrr" type="range" min="95" max="140" step="1" value="115" class="gtm-slider mt-1" oninput="recalcModel()" />
+              </div>
+              <div>
+                <div class="flex justify-between font-bold">
+                  <span class="text-slate-200">Churn %</span>
+                  <span id="val-churn" class="font-mono text-rose-300">8.5%</span>
+                </div>
+                <input id="inp-churn" type="range" min="3" max="18" step="0.5" value="8.5" class="gtm-slider mt-1" oninput="recalcModel()" />
+              </div>
+            </div>
+
+            <!-- US Hispanic Deals & ACV -->
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <div class="flex justify-between font-bold">
+                  <span class="text-slate-200">U.S. Hispanic Deals</span>
+                  <span id="val-ush-deals" class="font-mono text-accent-gold">5</span>
+                </div>
+                <input id="inp-ush-deals" type="range" min="0" max="15" step="1" value="5" class="gtm-slider mt-1" oninput="recalcModel()" />
+              </div>
+              <div>
+                <div class="flex justify-between font-bold">
+                  <span class="text-slate-200">U.S. Hispanic ACV ($k)</span>
+                  <span id="val-ush-acv" class="font-mono text-accent-gold">$100k</span>
+                </div>
+                <input id="inp-ush-acv" type="range" min="60" max="150" step="5" value="100" class="gtm-slider mt-1" oninput="recalcModel()" />
+              </div>
+            </div>
+
+            <!-- 2028 & 2029 YoY Growth % -->
+            <div>
+              <div class="flex justify-between font-bold">
+                <span class="text-slate-200">2028 &amp; 2029 YoY Growth %</span>
+                <span id="val-yoy-growth" class="font-mono text-accent-gold">100.0%</span>
+              </div>
+              <input id="inp-yoy-growth" type="range" min="50" max="150" step="5" value="100" class="gtm-slider mt-1" oninput="recalcModel()" />
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onclick="applyScenario('base')"
+            class="w-full py-2.5 rounded-xl bg-accent-gold hover:bg-yellow-300 text-[#070913] font-black text-xs sm:text-sm cursor-pointer transition-colors"
+          >
+            ↺ Reset Original Base Values
+          </button>
+        </div>
+
+        <!-- Vertical Splitter Between Left Variables and Right Results -->
+        <div
+          id="sim-v-splitter"
+          class="hidden lg:flex v-splitter"
+          title="Drag left/right to resize Variables vs. Results panels (double-click to reset)"
+        >
+          <span class="h-12 w-1 rounded-full bg-accent-gold/80"></span>
+        </div>
+
+        <!-- Right Pane: Charts & Funnel Output Table -->
+        <div
+          id="sim-right-pane"
+          class="flex-1 min-w-0 flex flex-col gap-3 overflow-y-auto max-h-[640px]"
+        >
+          <!-- 3 Charts Row -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+            <div class="rounded-2xl bg-surface-card border border-surface-border p-3">
+              <div class="s-kicker font-mono uppercase text-slate-300 font-bold mb-1.5">Quarterly ARR &amp; Pipeline ($k) — 2027</div>
+              <div class="relative w-full h-[180px]">
+                <canvas id="canvasQtr"></canvas>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-surface-card border border-surface-border p-3">
+              <div class="s-kicker font-mono uppercase text-slate-300 font-bold mb-1.5">2027–2029 ARR Trajectory ($M)</div>
+              <div class="relative w-full h-[180px]">
+                <canvas id="canvasMultiYear"></canvas>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-surface-card border border-surface-border p-3">
+              <div class="s-kicker font-mono uppercase text-slate-300 font-bold mb-1.5">ARR Breakdown ($k): MX + U.S. Hispanic</div>
+              <div class="relative w-full h-[180px]">
+                <canvas id="canvasMix"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Output Funnel & Multi-Year Table -->
+          <div class="rounded-2xl bg-surface-card border border-surface-border p-4">
+            <h3 class="text-base sm:text-lg font-black text-white mb-2.5">2027 Funnel &amp; Multi-Year Output (2027–2029)</h3>
+            <div class="overflow-x-auto rounded-xl border border-surface-border bg-[#090d1a]">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-[#16203b] text-accent-gold font-mono uppercase">
+                    <th class="py-2 px-3">Stage / Projection</th>
+                    <th class="py-2 px-3 text-right">Count / Plan</th>
+                    <th class="py-2 px-3 text-right">Est. Value</th>
+                  </tr>
+                </thead>
+                <tbody id="funnel-output-tbody" class="divide-y divide-white/10 font-mono text-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION C: TAM / SAM / SOM & TOP 20 NAMED ENTERPRISE ICPs             -->
+    <!-- ===================================================================== -->
+    <section id="icp-section" class="hidden flex-col gap-3.5">
+      <div class="rounded-2xl bg-surface-card border border-surface-border p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <div class="s-kicker font-mono uppercase text-accent-gold font-extrabold">
+              MARKET SIZING &amp; ACCOUNT-BASED EXECUTION • MEXICO + U.S. HISPANIC
+            </div>
+            <h2 class="text-xl sm:text-2xl font-black text-white mt-0.5">
+              TAM / SAM / SOM &amp; <span class="text-accent-gold">Top 20 Named Enterprise ICPs</span>
+            </h2>
+          </div>
+          <span class="px-3 py-1 rounded-xl bg-accent-gold text-[#070913] font-mono text-xs font-black">
+            200 Total Named Accounts
+          </span>
+        </div>
+
+        <!-- TAM / SAM / SOM Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="rounded-2xl bg-[#090d1a] border border-surface-border p-4">
+            <div class="s-kicker font-mono uppercase text-slate-400 font-bold">TAM • Total Mexico Market</div>
+            <div class="text-2xl sm:text-3xl font-black text-white mt-1">$189.0M</div>
+            <p class="s-meta text-slate-300 mt-1">450,000 total video creators, agencies, SMBs &amp; enterprises across Mexico.</p>
+          </div>
+
+          <div class="rounded-2xl bg-[#090d1a] border border-sky-400/50 p-4">
+            <div class="s-kicker font-mono uppercase text-sky-300 font-bold">SAM • B2B Enterprise Segment</div>
+            <div class="text-2xl sm:text-3xl font-black text-sky-300 mt-1">$81.9M</div>
+            <p class="s-meta text-slate-300 mt-1">3,500 mid-market &amp; enterprise teams shipping 50–100+ paid videos/month.</p>
+          </div>
+
+          <div class="rounded-2xl bg-[#111930] border-2 border-accent-gold/75 p-4">
+            <div class="s-kicker font-mono uppercase text-accent-gold font-extrabold">SOM 2027 • Base Capture</div>
+            <div class="text-2xl sm:text-3xl font-black text-accent-gold mt-1">$1.75M ARR</div>
+            <p class="s-meta text-slate-200 mt-1">24 MX clients ($1.25M) + 5 U.S. Hispanic cross-border deals ($500k).</p>
+          </div>
+
+          <div class="rounded-2xl bg-[#090d1a] border border-emerald-400/50 p-4">
+            <div class="s-kicker font-mono uppercase text-emerald-300 font-bold">SOM 2029 • Regional Scale</div>
+            <div class="text-2xl sm:text-3xl font-black text-emerald-300 mt-1">$6.99M ARR</div>
+            <p class="s-meta text-slate-300 mt-1">Mexico + U.S. Hispanic + Spanish LATAM + Brazil enterprise expansion.</p>
+          </div>
+        </div>
+
+        <!-- Top 20 Named Enterprise ICPs Table -->
+        <div class="overflow-x-auto rounded-2xl border border-surface-border bg-[#090d1a]">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-[#16203b] text-accent-gold font-mono uppercase">
+                <th class="py-2.5 px-3">#</th>
+                <th class="py-2.5 px-3">Account Name</th>
+                <th class="py-2.5 px-3">Vertical / Hub</th>
+                <th class="py-2.5 px-3 text-right">Est. ACV</th>
+                <th class="py-2.5 px-3">Primary Clearlist &amp; AI Wedge</th>
+              </tr>
+            </thead>
+            <tbody id="top-icps-tbody" class="divide-y divide-white/10 text-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- FLOATING MODAL 1: SLIDE 1 ($1.25M ARR / $52k BLENDED ACV FORMULA)       -->
+  <!-- ======================================================================= -->
+  <div
+    id="popover-formula-52k"
+    onclick="event.stopPropagation()"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Weighted $52k Blended ACV Calculation"
+  >
+    <div class="w-full max-w-2xl rounded-2xl bg-[#0f172a] border-2 border-accent-gold shadow-2xl p-5 space-y-4">
+      <div class="flex items-start justify-between gap-3 border-b border-white/15 pb-3">
+        <div>
+          <div class="text-xs font-mono uppercase tracking-wider text-accent-gold font-black">
+            SLIDE 1 BOTTOM-UP FORMULA • WEIGHTED BLENDED ACV
+          </div>
+          <h3 class="text-xl font-black text-white mt-0.5">
+            How $1.25M ARR ÷ 24 Clients = <span class="text-accent-gold">$52k Blended ACV</span>
+          </h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeFormulaPopover()"
+          class="px-3 py-1 rounded-lg bg-white/10 hover:bg-accent-gold hover:text-[#070913] text-xs font-mono font-bold text-slate-200 cursor-pointer shrink-0"
+        >
+          ✕ Close
+        </button>
+      </div>
+
+      <div class="overflow-x-auto rounded-xl border border-white/15 bg-[#090d1a]">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm font-mono">
+          <thead>
+            <tr class="bg-[#16203b] text-accent-gold uppercase">
+              <th class="py-2 px-3 font-sans">Vertical</th>
+              <th class="py-2 px-3 text-center">Clients</th>
+              <th class="py-2 px-3 text-right">Avg Deal (ACV)</th>
+              <th class="py-2 px-3 text-right">Vertical ARR</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/10 text-slate-100">
+            <tr>
+              <td class="py-2 px-3 font-sans font-bold">Agencies</td>
+              <td class="py-2 px-3 text-center">9</td>
+              <td class="py-2 px-3 text-right">$53.3k</td>
+              <td class="py-2 px-3 text-right font-bold">$480,000</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-3 font-sans font-bold">Retail / E-commerce</td>
+              <td class="py-2 px-3 text-center">7</td>
+              <td class="py-2 px-3 text-right">$50.0k</td>
+              <td class="py-2 px-3 text-right font-bold">$350,000</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-3 font-sans font-bold">Media / Broadcast</td>
+              <td class="py-2 px-3 text-center">3</td>
+              <td class="py-2 px-3 text-right">$80.0k</td>
+              <td class="py-2 px-3 text-right font-bold">$240,000</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-3 font-sans font-bold">Education / Tourism</td>
+              <td class="py-2 px-3 text-center">4</td>
+              <td class="py-2 px-3 text-right">$27.5k</td>
+              <td class="py-2 px-3 text-right font-bold">$110,000</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-3 font-sans font-bold">Fintech / Telcos</td>
+              <td class="py-2 px-3 text-center">1</td>
+              <td class="py-2 px-3 text-right">$70.0k</td>
+              <td class="py-2 px-3 text-right font-bold">$70,000</td>
+            </tr>
+            <tr class="bg-accent-gold text-[#070913] font-black">
+              <td class="py-2 px-3 font-sans">WEIGHTED TOTAL</td>
+              <td class="py-2 px-3 text-center">24</td>
+              <td class="py-2 px-3 text-right">$52,083 (~$52k)</td>
+              <td class="py-2 px-3 text-right">$1,250,000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+        <strong>Formula:</strong> ($480k + $350k + $240k + $110k + $70k) ÷ (9 + 7 + 3 + 4 + 1) = <strong>$1,250,000 ÷ 24 = $52,083 ≈ $52k blended ACV</strong>.
+      </p>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- FLOATING MODAL 2: SLIDES 4 & 5 TARGET CLIENT EXAMPLES BY VERTICAL       -->
+  <!-- ======================================================================= -->
+  <div
+    id="popover-vertical-clients"
+    onclick="event.stopPropagation()"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Target Client Examples in Mexico"
+  >
+    <div class="w-full max-w-2xl rounded-2xl bg-[#0f172a] border-2 border-accent-gold shadow-2xl p-5 space-y-4">
+      <div class="flex items-start justify-between gap-3 border-b border-white/15 pb-3">
+        <div>
+          <div id="vc-kicker" class="text-xs font-mono uppercase tracking-wider text-accent-gold font-black">
+            MEXICO ENTERPRISE ICP TARGETS • 2027
+          </div>
+          <h3 id="vc-title" class="text-xl font-black text-white mt-0.5">
+            Target Client Examples
+          </h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeVerticalClientsPopover()"
+          class="px-3 py-1 rounded-lg bg-white/10 hover:bg-accent-gold hover:text-[#070913] text-xs font-mono font-bold text-slate-200 cursor-pointer shrink-0"
+        >
+          ✕ Close
+        </button>
+      </div>
+
+      <div id="vc-metrics-strip" class="grid grid-cols-3 gap-2.5 font-mono text-center"></div>
+
+      <div class="space-y-2">
+        <div class="text-xs font-mono uppercase text-slate-400 font-bold">Named Target Accounts in Mexico:</div>
+        <div id="vc-clients-list" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div class="rounded-xl bg-[#090d1a] border border-white/15 p-3.5 text-xs sm:text-sm text-slate-200 leading-relaxed">
+        <span class="font-mono font-extrabold text-accent-gold uppercase">Clearlist &amp; AI Wedge: </span>
+        <span id="vc-wedge-text"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- FLOATING MODAL 3: SLIDE 8 ANNUAL NRR & CUMULATIVE ARR BREAKDOWN         -->
+  <!-- ======================================================================= -->
+  <div
+    id="popover-nrr-cum"
+    onclick="event.stopPropagation()"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Annual NRR and Cumulative ARR Breakdown"
+  >
+    <div class="w-full max-w-2xl rounded-2xl bg-[#0f172a] border-2 border-accent-gold shadow-2xl p-5 space-y-4">
+      <div class="flex items-start justify-between gap-3 border-b border-white/15 pb-3">
+        <div>
+          <div class="text-xs font-mono uppercase tracking-wider text-accent-gold font-black">
+            SLIDE 8 ANALYTICS • ACTIVE SCENARIO BREAKDOWN (2027–2029)
+          </div>
+          <h3 class="text-xl font-black text-white mt-0.5">
+            NRR (%) &amp; Cumulative ARR by Year
+          </h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeNrrCumPopover()"
+          class="px-3 py-1 rounded-lg bg-white/10 hover:bg-accent-gold hover:text-[#070913] text-xs font-mono font-bold text-slate-200 cursor-pointer shrink-0"
+        >
+          ✕ Close
+        </button>
+      </div>
+
+      <div id="nrr-cum-summary-strip" class="grid grid-cols-3 gap-2.5 font-mono text-center"></div>
+
+      <div class="overflow-x-auto rounded-xl border border-white/15 bg-[#090d1a]">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-[#16203b] text-accent-gold font-mono uppercase">
+              <th class="py-2 px-3">Year</th>
+              <th class="py-2 px-3 text-right">Annual ARR</th>
+              <th class="py-2 px-3 text-right">Cumulative ARR</th>
+              <th class="py-2 px-3 text-center">NRR %</th>
+              <th class="py-2 px-3 text-right">Net Retained ARR</th>
+            </tr>
+          </thead>
+          <tbody id="nrr-cum-table-body" class="divide-y divide-white/10 font-mono text-slate-100"></tbody>
+        </table>
+      </div>
+
+      <p id="nrr-cum-note" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                            -->
+  <!-- ======================================================================= -->
+  <script>
+    // 1. SLIDE DECK DATA & NAVIGATION (8 SLIDES)
+    const SLIDE_TALKING_POINTS = [
+      "Here is my bottom-up 2027 commercial estimate for Mexico: converting 24 of our top 200 ICP accounts at a $52k blended ACV yields $1.25M in Mexico base ARR with 115% NRR and 8.5% churn—plus an estimated +$400k to +$600k in cross-border ARR from U.S. Hispanic campaigns produced out of CDMX.",
+      "Mexico's leading agencies, retail media networks, and broadcasters ship 100 or more paid videos every month. That velocity creates acute copyright and demonetization risk—making Artlist's Clearlist technology, IP indemnification, and unified music, SFX, footage, and AI creation stack our #1 enterprise wedge.",
+      "We enforce strict ICP discipline around 200 named enterprise accounts across Tier 1 Creative Agencies, Retail Media, and Broadcast, plus Tier 2 Fintech, Telcos, Education, and Tourism—while keeping solo creators and micro-SMBs in automated self-serve PLG.",
+      "Our 2027 funnel converts 800 high-intent MQLs into 200 SQLs, 80 discovery calls, 50 Clearlist and AI POCs, 30 formal proposals, and 24 closed enterprise clients—supported by onboarding 2 Mexico AEs in Q3 and Q4 2027.",
+      "Across verticals, Agencies and Retail drive volume at $50k to $53k ACV while Media and Broadcast anchor $80k deals with 125% NRR and 5% churn—ramping from $125k in Q1 to $490k in Q4 to reach $1.25M base ARR.",
+      "Our multi-year regional roadmap stays lean and milestone-gated: prove Mexico in 2027 with 2 MX AEs in Q3–Q4; in 2028 hold 2 MX AEs in Q1–Q2, add 2 MX AEs in Q3 (4 MX AEs through 2029), plus 2 Spanish LATAM AEs, 1 Brazil AE, and 1 LATAM & Brazil Marketing Leader.",
+      "Mexico City serves as the creative production powerhouse for U.S. Hispanic campaigns targeting a 60%+ Mexican-heritage audience—unlocking +$400k to +$600k in incremental USD ARR on top of our Mexico base via Clearlist and U.S. broadcast IP indemnification.",
+      "Comparing all three trajectories from 2027 through 2029—Conservative (80% YoY), Base Case (100% YoY), and Upside (120% YoY)—shows how disciplined enterprise onboarding compounds into multi-million-dollar regional ARR, while clicking the NRR and Cumulative ARR chart reveals retention compounding each year."
+    ];
+
+    const VERTICAL_DETAILS = {
+      'Agencies': {
+        clientsCount: '9 Clients',
+        avgDeal: '$53k ACV',
+        arr: '$480k ARR',
+        names: ['VML Mexico (WPP)', 'Ogilvy Mexico', 'Leo Burnett / Publicis', 'BBDO Mexico', 'Terán TBWA', 'DDB Mexico', 'Dentsu Creative MX', 'Havas Group MX', 'Media.Monks CDMX'],
+        wedge: 'Multi-brand agency whitelisting via Clearlist across client YouTube/Meta channels, ~15–25 editor seats, and consolidated music + SFX + AI video workflows.'
+      },
+      'Retail / E-commerce': {
+        clientsCount: '7 Clients',
+        avgDeal: '$50k ACV',
+        arr: '$350k ARR',
+        names: ['El Puerto de Liverpool', 'Mercado Libre México', 'Coppel', 'Walmart Connect México', 'El Palacio de Hierro', 'Sears / Sanborns', 'Elektra / Salinas Retail'],
+        wedge: 'Always-on retail media & seasonal bursts (Hot Sale, Buen Fin, Navidad) requiring zero-strike paid social clearance and rapid AI localization.'
+      },
+      'Media / Broadcast': {
+        clientsCount: '3 Clients',
+        avgDeal: '$80k ACV',
+        arr: '$240k ARR',
+        names: ['TelevisaUnivision', 'TV Azteca', 'Claro Sports / América Móvil Media', 'Imagen Televisión', 'MVS Comunicaciones'],
+        wedge: 'Full broadcast, OTT, and CTV IP indemnification with 30–50+ producer seats, unlimited catalog downloads, and cross-border U.S. Hispanic syndication rights.'
+      },
+      'Education / Tourism': {
+        clientsCount: '4 Clients',
+        avgDeal: '$27k ACV',
+        arr: '$110k ARR',
+        names: ['Tecnológico de Monterrey', 'Universidad Anáhuac', 'Grupo Xcaret', 'Aeroméxico', 'Grupo Posadas'],
+        wedge: 'Multi-campus recruitment and international destination storytelling with 8–12 in-house creators needing safe global paid-media licensing.'
+      },
+      'Fintech / Telcos': {
+        clientsCount: '1 Client',
+        avgDeal: '$70k ACV',
+        arr: '$70k ARR',
+        names: ['Telcel / América Móvil', 'Nu México', 'BBVA México', 'Kavak', 'Clip'],
+        wedge: 'Strict legal & InfoSec procurement standards satisfied via enterprise MSA, IP indemnification, and high-volume performance ad creative.'
+      },
+      'all': {
+        clientsCount: '24 Clients',
+        avgDeal: '$52k Blended',
+        arr: '$1.25M ARR',
+        names: ['VML Mexico', 'Ogilvy', 'Publicis', 'Liverpool', 'Mercado Libre', 'Coppel', 'TelevisaUnivision', 'TV Azteca', 'Claro Sports', 'Tec de Monterrey', 'Grupo Xcaret', 'Telcel / Nu México'],
+        wedge: 'Unified enterprise license combining Clearlist whitelisting, IP indemnification, music, SFX, footage, and AI creation across Mexico’s top 200 content-producing organizations.'
+      }
+    };
+
+    const TOP_20_ICPS = [
+      { name: 'TelevisaUnivision', hub: 'Media / Broadcast • CDMX & USH', acv: '$95k', wedge: 'Broadcast + U.S. Hispanic IP indemnification & Clearlist' },
+      { name: 'VML Mexico (WPP)', hub: 'Tier 1 Agency • CDMX', acv: '$60k', wedge: 'Multi-brand Clearlist whitelisting + AI rapid prototyping' },
+      { name: 'Publicis Groupe Mexico', hub: 'Tier 1 Agency • CDMX', acv: '$58k', wedge: 'Centralized agency seat pool + music/SFX consolidation' },
+      { name: 'El Puerto de Liverpool', hub: 'Retail Media • CDMX', acv: '$55k', wedge: 'High-volume social & retail media paid ad safety' },
+      { name: 'Mercado Libre México', hub: 'E-Commerce / Fintech • CDMX', acv: '$65k', wedge: 'Regional performance creative + AI video localization' },
+      { name: 'Ogilvy Mexico', hub: 'Tier 1 Agency • CDMX', acv: '$55k', wedge: 'Cross-border FMCG campaigns + Clearlist governance' },
+      { name: 'TV Azteca', hub: 'Media / Broadcast • CDMX', acv: '$80k', wedge: 'Sports, entertainment & digital OTT audio/video stack' },
+      { name: 'BBDO Mexico (Omnicom)', hub: 'Tier 1 Agency • CDMX', acv: '$52k', wedge: 'Multi-client commercial licensing + creator seat consolidation' },
+      { name: 'Coppel', hub: 'Retail / E-Commerce • Culiacán / CDMX', acv: '$50k', wedge: 'Omnichannel seasonal campaigns + zero-claim social clearance' },
+      { name: 'Telcel / América Móvil', hub: 'Telco • CDMX', acv: '$70k', wedge: 'Enterprise MSA, legal indemnification & high-frequency ads' },
+      { name: 'Claro Sports', hub: 'Sports Media • CDMX / LATAM', acv: '$75k', wedge: 'Multi-country YouTube/OTT sports highlights Clearlist' },
+      { name: 'Terán TBWA', hub: 'Tier 1 Agency • CDMX', acv: '$50k', wedge: 'Flagship Mexican brand storytelling + AI pre-vis' },
+      { name: 'Walmart Connect México', hub: 'Retail Media • CDMX', acv: '$55k', wedge: 'Supplier & brand co-op paid video production' },
+      { name: 'Dentsu Creative Mexico', hub: 'Tier 1 Agency • CDMX', acv: '$50k', wedge: 'Integrated digital + social creative production' },
+      { name: 'Tecnológico de Monterrey', hub: 'Education • Monterrey / National', acv: '$30k', wedge: 'Multi-campus digital acquisition & institutional media' },
+      { name: 'Grupo Xcaret', hub: 'Tourism / Hospitality • Cancún / CDMX', acv: '$32k', wedge: 'Global tourism paid social & experiential video' },
+      { name: 'Nu México', hub: 'Fintech • CDMX', acv: '$65k', wedge: 'High-velocity digital acquisition + strict compliance' },
+      { name: 'Media.Monks Mexico', hub: 'Digital Production • CDMX & USH', acv: '$60k', wedge: 'Cross-border U.S. Hispanic & LATAM content studio' },
+      { name: 'Aeroméxico', hub: 'Aviation / Tourism • CDMX', acv: '$35k', wedge: 'Bilingual North America & LATAM brand campaigns' },
+      { name: 'Estrella Media / USH Hub', hub: 'U.S. Hispanic Cross-Border', acv: '$100k', wedge: 'CDMX-produced U.S. Hispanic broadcast & digital clearance' }
+    ];
+
+    const SCENARIO_PRESETS = {
+      base: {
+        accounts: 200,
+        mqls: 800,
+        mqlSql: 25.0,
+        sqlDisc: 40.0,
+        discPoc: 62.5,
+        pocProp: 60.0,
+        propClose: 80.0,
+        mxAcvK: 52,
+        nrr: 115,
+        churn: 8.5,
+        usDeals: 5,
+        usAcvK: 100,
+        yoyGrowth: 100
+      },
+      conservative: {
+        accounts: 160,
+        mqls: 680,
+        mqlSql: 23.0,
+        sqlDisc: 38.0,
+        discPoc: 58.0,
+        pocProp: 55.0,
+        propClose: 75.0,
+        mxAcvK: 48,
+        nrr: 108,
+        churn: 10.5,
+        usDeals: 3,
+        usAcvK: 85,
+        yoyGrowth: 80
+      },
+      upside: {
+        accounts: 240,
+        mqls: 950,
+        mqlSql: 27.0,
+        sqlDisc: 44.0,
+        discPoc: 66.0,
+        pocProp: 65.0,
+        propClose: 84.0,
+        mxAcvK: 56,
+        nrr: 122,
+        churn: 6.5,
+        usDeals: 7,
+        usAcvK: 110,
+        yoyGrowth: 120
+      }
+    };
+
+    let currentSlide = 0;
+    let currentView = 'deck';
+    let activeScenarioKey = 'base';
+    let latestModelData = null;
+
+    const chartInstances = {
+      qtr: null,
+      multiYear: null,
+      mix: null,
+      s8Scenarios: null,
+      s8NrrCum: null
+    };
+
+    function fmtShort(num) {
+      const abs = Math.abs(num);
+      const sign = num < 0 ? '-' : '';
+      if (abs >= 1_000_000) return `${sign}$${(abs / 1_000_000).toFixed(2)}M`;
+      if (abs >= 1_000) return `${sign}$${Math.round(abs / 1_000)}k`;
+      return `${sign}$${Math.round(abs)}`;
+    }
+
+    function buildSlidePills() {
+      const container = document.getElementById('slide-number-pills');
+      if (!container) return;
+      container.innerHTML = '';
+      for (let i = 0; i < 8; i++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = String(i + 1);
+        btn.setAttribute('aria-label', `Go to slide ${i + 1}`);
+        btn.className = 'w-8 h-8 rounded-lg font-mono text-sm font-extrabold border cursor-pointer transition-colors';
+        btn.onclick = () => goToSlide(i);
+        container.appendChild(btn);
+      }
+    }
+
+    function goToSlide(index) {
+      closeFormulaPopover();
+      closeVerticalClientsPopover();
+      closeNrrCumPopover();
+      const slides = document.querySelectorAll('.slide-panel');
+      if (!slides.length) return;
+      currentSlide = (index + slides.length) % slides.length;
+
+      slides.forEach((panel, idx) => {
+        panel.classList.toggle('is-active', idx === currentSlide);
+      });
+
+      const counterBadge = document.getElementById('slide-counter-badge');
+      const talkingLabel = document.getElementById('talking-slide-label');
+      const talkingText = document.getElementById('talking-points-text');
+
+      if (counterBadge) counterBadge.textContent = `Slide ${currentSlide + 1} / 8`;
+      if (talkingLabel) talkingLabel.textContent = `Slide ${currentSlide + 1} / 8`;
+      if (talkingText) talkingText.textContent = SLIDE_TALKING_POINTS[currentSlide];
+
+      const pills = document.querySelectorAll('#slide-number-pills button');
+      pills.forEach((pill, idx) => {
+        if (idx === currentSlide) {
+          pill.className = 'w-8 h-8 rounded-lg font-mono text-sm font-black bg-accent-gold text-[#070913] border border-yellow-200 cursor-pointer';
+        } else {
+          pill.className = 'w-8 h-8 rounded-lg font-mono text-sm font-bold bg-surface-card hover:bg-surface-cardAlt text-slate-200 border border-surface-border cursor-pointer';
+        }
+      });
+
+      refreshCharts();
+    }
+
+    function nextSlide() { goToSlide(currentSlide + 1); }
+    function prevSlide() { goToSlide(currentSlide - 1); }
+
+    // 2. VIEW SWITCHER (8-Slide Deck | GTM Simulator | Split View | TAM/SAM/SOM & Top ICPs)
+    function setView(view) {
+      currentView = view;
+      const mainWs = document.getElementById('main-workspace');
+      const deckSec = document.getElementById('deck-section');
+      const simSec = document.getElementById('sim-section');
+      const icpSec = document.getElementById('icp-section');
+      const mainSplitHandle = document.getElementById('main-split-v-splitter');
+
+      const tabDeck = document.getElementById('tab-deck');
+      const tabSim = document.getElementById('tab-sim');
+      const tabSplit = document.getElementById('tab-split');
+      const tabIcp = document.getElementById('tab-icp');
+
+      const inactiveClass = 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border cursor-pointer transition-colors bg-surface-card hover:bg-surface-cardAlt text-slate-200 border-surface-border shrink-0';
+      const activeClass = 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-black border cursor-pointer transition-colors bg-accent-gold text-[#070913] border-yellow-200 shrink-0';
+
+      if (tabDeck) tabDeck.className = view === 'deck' ? activeClass : inactiveClass;
+      if (tabSim) tabSim.className = view === 'sim' ? activeClass : inactiveClass;
+      if (tabSplit) tabSplit.className = view === 'split' ? activeClass : inactiveClass;
+      if (tabIcp) {
+        tabIcp.className = view === 'icp'
+          ? activeClass
+          : 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-accent-gold/80 bg-accent-goldSoft hover:bg-accent-gold hover:text-[#070913] text-accent-gold cursor-pointer transition-colors shrink-0';
+      }
+
+      if (view === 'split') {
+        if (mainWs) {
+          mainWs.className = 'flex-1 w-full max-w-[1600px] mx-auto px-3 sm:px-5 py-3.5 flex flex-col lg:flex-row items-stretch gap-2.5';
+        }
+        if (deckSec) {
+          deckSec.classList.remove('hidden');
+          deckSec.style.width = '50%';
+          deckSec.classList.add('w-full', 'lg:w-1/2', 'overflow-y-auto', 'max-h-[calc(100vh-88px)]');
+        }
+        if (mainSplitHandle) {
+          mainSplitHandle.classList.remove('hidden');
+          mainSplitHandle.classList.add('hidden', 'lg:flex');
+        }
+        if (simSec) {
+          simSec.classList.remove('hidden');
+          simSec.classList.add('flex', 'flex-1', 'overflow-y-auto', 'max-h-[calc(100vh-88px)]');
+        }
+        if (icpSec) {
+          icpSec.classList.add('hidden');
+          icpSec.classList.remove('flex');
+        }
+      } else {
+        if (mainWs) {
+          mainWs.className = 'flex-1 w-full max-w-[1440px] mx-auto px-3 sm:px-5 py-3.5 flex flex-col gap-3.5';
+        }
+        if (deckSec) {
+          deckSec.style.width = '';
+          deckSec.classList.remove('lg:w-1/2', 'overflow-y-auto', 'max-h-[calc(100vh-88px)]');
+          deckSec.classList.toggle('hidden', view !== 'deck');
+        }
+        if (mainSplitHandle) {
+          mainSplitHandle.classList.add('hidden');
+          mainSplitHandle.classList.remove('lg:flex');
+        }
+        if (simSec) {
+          simSec.classList.remove('flex-1', 'overflow-y-auto', 'max-h-[calc(100vh-88px)]');
+          simSec.classList.toggle('hidden', view !== 'sim');
+          simSec.classList.toggle('flex', view === 'sim');
+        }
+        if (icpSec) {
+          icpSec.classList.toggle('hidden', view !== 'icp');
+          icpSec.classList.toggle('flex', view === 'icp');
+        }
+      }
+
+      setTimeout(refreshCharts, 50);
+    }
+
+    // 3. FLOATING POPOVERS
+    function toggleFormulaPopover(e) {
+      if (e) e.stopPropagation();
+      const modal = document.getElementById('popover-formula-52k');
+      if (modal) modal.classList.toggle('hidden');
+    }
+
+    function closeFormulaPopover() {
+      const modal = document.getElementById('popover-formula-52k');
+      if (modal && !modal.classList.contains('hidden')) modal.classList.add('hidden');
+    }
+
+    function openVerticalClientsPopover(verticalKey, e) {
+      if (e) e.stopPropagation();
+      const info = VERTICAL_DETAILS[verticalKey] || VERTICAL_DETAILS['all'];
+      const modal = document.getElementById('popover-vertical-clients');
+      if (!modal) return;
+
+      document.getElementById('vc-title').textContent =
+        verticalKey === 'all' ? 'All 24 Mexico Enterprise Targets (2027)' : `${verticalKey} — Mexico Target Clients`;
+
+      document.getElementById('vc-metrics-strip').innerHTML = `
+        <div class="rounded-xl bg-[#090d1a] border border-white/15 p-2.5">
+          <div class="text-xs text-slate-400">2027 TARGET</div>
+          <div class="text-base font-black text-white mt-0.5">${info.clientsCount}</div>
+        </div>
+        <div class="rounded-xl bg-[#090d1a] border border-white/15 p-2.5">
+          <div class="text-xs text-slate-400">AVG DEAL SIZE</div>
+          <div class="text-base font-black text-accent-gold mt-0.5">${info.avgDeal}</div>
+        </div>
+        <div class="rounded-xl bg-[#090d1a] border border-white/15 p-2.5">
+          <div class="text-xs text-slate-400">VERTICAL ARR</div>
+          <div class="text-base font-black text-emerald-300 mt-0.5">${info.arr}</div>
+        </div>
+      `;
+
+      document.getElementById('vc-clients-list').innerHTML = info.names
+        .map(name => `<span class="px-3 py-1 rounded-lg bg-[#16203b] border border-accent-gold/40 text-xs sm:text-sm font-bold text-white">${name}</span>`)
+        .join('');
+
+      document.getElementById('vc-wedge-text').textContent = info.wedge;
+      modal.classList.remove('hidden');
+    }
+
+    function closeVerticalClientsPopover() {
+      const modal = document.getElementById('popover-vertical-clients');
+      if (modal && !modal.classList.contains('hidden')) modal.classList.add('hidden');
+    }
+
+    function computeThreeScenariosAndNrrCum(baseInputs) {
+      const calcForPreset = (preset, yoyOverride) => {
+        const scale = preset.accounts / 200;
+        const closedMx =
+          preset.mqls *
+          (preset.mqlSql / 100) *
+          (preset.sqlDisc / 100) *
+          (preset.discPoc / 100) *
+          (preset.pocProp / 100) *
+          (preset.propClose / 100) *
+          scale;
+        const y27 = closedMx * preset.mxAcvK * 1000 + preset.usDeals * preset.usAcvK * 1000;
+        const gMult = 1 + yoyOverride / 100;
+        const y28 = y27 * gMult;
+        const y29 = y28 * gMult;
+        return {
+          y27M: Number((y27 / 1_000_000).toFixed(2)),
+          y28M: Number((y28 / 1_000_000).toFixed(2)),
+          y29M: Number((y29 / 1_000_000).toFixed(2)),
+          y27,
+          y28,
+          y29
+        };
+      };
+
+      const cons = calcForPreset(SCENARIO_PRESETS.conservative, 80);
+      const base = calcForPreset(SCENARIO_PRESETS.base, 100);
+      const up = calcForPreset(SCENARIO_PRESETS.upside, 120);
+
+      const activeScale = baseInputs.accounts / 200;
+      const activeClosedMx =
+        baseInputs.mqls *
+        (baseInputs.mqlSqlPct / 100) *
+        (baseInputs.sqlDiscPct / 100) *
+        (baseInputs.discPocPct / 100) *
+        (baseInputs.pocPropPct / 100) *
+        (baseInputs.propClosePct / 100) *
+        activeScale;
+      const a27 = activeClosedMx * baseInputs.mxAcvK * 1000 + baseInputs.usDeals * baseInputs.usAcvK * 1000;
+      const gActive = 1 + baseInputs.yoyGrowthPct / 100;
+      const a28 = a27 * gActive;
+      const a29 = a28 * gActive;
+
+      const nrr27 = Number(baseInputs.nrrPct.toFixed(1));
+      const nrr28 = Number(Math.min(150, baseInputs.nrrPct + 4).toFixed(1));
+      const nrr29 = Number(Math.min(160, baseInputs.nrrPct + 8).toFixed(1));
+
+      const cum27 = a27;
+      const cum28 = cum27 + a28;
+      const cum29 = cum28 + a29;
+
+      return {
+        scenarios: { cons, base, up },
+        years: ['2027', '2028', '2029'],
+        annualArr: [a27, a28, a29],
+        cumulativeArr: [cum27, cum28, cum29],
+        cumulativeArrM: [
+          Number((cum27 / 1_000_000).toFixed(2)),
+          Number((cum28 / 1_000_000).toFixed(2)),
+          Number((cum29 / 1_000_000).toFixed(2))
+        ],
+        nrrSeries: [nrr27, nrr28, nrr29],
+        netRetained: [
+          a27 * (nrr27 / 100),
+          a28 * (nrr28 / 100),
+          a29 * (nrr29 / 100)
+        ]
+      };
+    }
+
+    function openNrrCumPopover(e) {
+      if (e) e.stopPropagation();
+      const modal = document.getElementById('popover-nrr-cum');
+      if (!modal || !latestModelData) return;
+
+      const s8 = computeThreeScenariosAndNrrCum(latestModelData.inputs);
+      const strip = document.getElementById('nrr-cum-summary-strip');
+      const tbody = document.getElementById('nrr-cum-table-body');
+      const note = document.getElementById('nrr-cum-note');
+
+      if (strip) {
+        strip.innerHTML = ['2027', '2028', '2029']
+          .map(
+            (yr, idx) => `
+            <div class="rounded-xl bg-[#090d1a] border border-accent-gold/45 p-2.5">
+              <div class="text-xs text-slate-400 font-bold">${yr} CUMULATIVE ARR</div>
+              <div class="text-base sm:text-lg font-black text-accent-gold mt-0.5">${fmtShort(s8.cumulativeArr[idx])}</div>
+              <div class="text-xs font-bold text-emerald-300">NRR ${s8.nrrSeries[idx].toFixed(0)}%</div>
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      if (tbody) {
+        tbody.innerHTML = ['2027', '2028', '2029']
+          .map(
+            (yr, idx) => `
+            <tr class="${idx === 2 ? 'bg-accent-gold/15 font-bold' : ''}">
+              <td class="py-2 px-3 font-sans font-bold text-white">${yr}</td>
+              <td class="py-2 px-3 text-right text-slate-100">${fmtShort(s8.annualArr[idx])}</td>
+              <td class="py-2 px-3 text-right text-accent-gold font-bold">${fmtShort(s8.cumulativeArr[idx])}</td>
+              <td class="py-2 px-3 text-center text-emerald-300 font-bold">${s8.nrrSeries[idx].toFixed(0)}%</td>
+              <td class="py-2 px-3 text-right text-sky-300">${fmtShort(s8.netRetained[idx])}</td>
+            </tr>
+          `
+          )
+          .join('');
+      }
+
+      if (note) {
+        note.textContent = `Cumulative ARR sums annual ARR across 2027–2029 (${fmtShort(s8.cumulativeArr[2])} total cumulative ARR), while NRR reflects seat expansion, Clearlist multi-year renewals, and cross-border U.S. Hispanic adoption.`;
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeNrrCumPopover() {
+      const modal = document.getElementById('popover-nrr-cum');
+      if (modal && !modal.classList.contains('hidden')) modal.classList.add('hidden');
+    }
+
+    // 4. GTM SIMULATOR ENGINE & CHARTS
+    function applyScenario(key) {
+      activeScenarioKey = key;
+      const p = SCENARIO_PRESETS[key] || SCENARIO_PRESETS.base;
+
+      document.getElementById('inp-accounts').value = p.accounts;
+      document.getElementById('inp-mqls').value = p.mqls;
+      document.getElementById('inp-mql-sql').value = p.mqlSql;
+      document.getElementById('inp-sql-disc').value = p.sqlDisc;
+      document.getElementById('inp-disc-poc').value = p.discPoc;
+      document.getElementById('inp-poc-prop').value = p.pocProp;
+      document.getElementById('inp-prop-close').value = p.propClose;
+      document.getElementById('inp-mx-acv').value = p.mxAcvK;
+      document.getElementById('inp-nrr').value = p.nrr;
+      document.getElementById('inp-churn').value = p.churn;
+      document.getElementById('inp-ush-deals').value = p.usDeals;
+      document.getElementById('inp-ush-acv').value = p.usAcvK;
+      document.getElementById('inp-yoy-growth').value = p.yoyGrowth;
+
+      const activeBtn = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black border cursor-pointer transition-colors bg-accent-gold text-[#070913] border-yellow-200';
+      const defaultBtn = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold border cursor-pointer transition-colors bg-surface-cardAlt hover:bg-slate-800 text-slate-200 border-surface-border';
+      const upsideBtn = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold border cursor-pointer transition-colors bg-surface-cardAlt hover:bg-slate-800 text-emerald-300 border-surface-border';
+
+      document.getElementById('preset-base').className = key === 'base' ? activeBtn : defaultBtn;
+      document.getElementById('preset-conservative').className = key === 'conservative' ? activeBtn : defaultBtn;
+      document.getElementById('preset-upside').className = key === 'upside' ? activeBtn : upsideBtn;
+
+      recalcModel();
+    }
+
+    function recalcModel() {
+      const accounts = Number(document.getElementById('inp-accounts').value);
+      const mqls = Number(document.getElementById('inp-mqls').value);
+      const mqlSqlPct = Number(document.getElementById('inp-mql-sql').value);
+      const sqlDiscPct = Number(document.getElementById('inp-sql-disc').value);
+      const discPocPct = Number(document.getElementById('inp-disc-poc').value);
+      const pocPropPct = Number(document.getElementById('inp-poc-prop').value);
+      const propClosePct = Number(document.getElementById('inp-prop-close').value);
+      const mxAcvK = Number(document.getElementById('inp-mx-acv').value);
+      const nrrPct = Number(document.getElementById('inp-nrr').value);
+      const churnPct = Number(document.getElementById('inp-churn').value);
+      const usDeals = Number(document.getElementById('inp-ush-deals').value);
+      const usAcvK = Number(document.getElementById('inp-ush-acv').value);
+      const yoyGrowthPct = Number(document.getElementById('inp-yoy-growth').value);
+
+      const scale = accounts / 200;
+
+      // Update slider value labels
+      document.getElementById('val-accounts').textContent = String(accounts);
+      document.getElementById('val-scale-factor').textContent = `${scale.toFixed(2)}x`;
+      document.getElementById('val-mqls').textContent = String(mqls);
+      document.getElementById('val-mql-sql').textContent = `${mqlSqlPct.toFixed(1)}%`;
+      document.getElementById('val-sql-disc').textContent = `${sqlDiscPct.toFixed(1)}%`;
+      document.getElementById('val-disc-poc').textContent = `${discPocPct.toFixed(1)}%`;
+      document.getElementById('val-poc-prop').textContent = `${pocPropPct.toFixed(1)}%`;
+      document.getElementById('val-prop-close').textContent = `${propClosePct.toFixed(1)}%`;
+      document.getElementById('val-mx-acv').textContent = `$${mxAcvK}k`;
+      document.getElementById('val-nrr').textContent = `${nrrPct}%`;
+      document.getElementById('val-churn').textContent = `${churnPct.toFixed(1)}%`;
+      document.getElementById('val-ush-deals').textContent = String(usDeals);
+      document.getElementById('val-ush-acv').textContent = `$${usAcvK}k`;
+      document.getElementById('val-yoy-growth').textContent = `${yoyGrowthPct.toFixed(1)}%`;
+
+      // Funnel progression
+      const sqls = mqls * (mqlSqlPct / 100);
+      const disc = sqls * (sqlDiscPct / 100);
+      const pocs = disc * (discPocPct / 100);
+      const props = pocs * (pocPropPct / 100);
+      const closedMx = props * (propClosePct / 100) * scale;
+
+      const mxBaseArr = closedMx * mxAcvK * 1000;
+      const ushArr = usDeals * usAcvK * 1000;
+      const total2027Arr = mxBaseArr + ushArr;
+      const netRetained2027 = total2027Arr * (nrrPct / 100);
+
+      const gMult = 1 + yoyGrowthPct / 100;
+      const arr2028 = total2027Arr * gMult;
+      const arr2029 = arr2028 * gMult;
+
+      const activePipeline = (disc + pocs + props) * mxAcvK * 1000 * 0.45;
+      const winRatePct = mqls > 0 ? (closedMx / mqls) * 100 : 0;
+
+      // Update KPI cards
+      document.getElementById('kpi-mx-arr').textContent = fmtShort(mxBaseArr);
+      document.getElementById('kpi-mx-clients').textContent = `${closedMx.toFixed(1)} Closed Clients`;
+      document.getElementById('kpi-ush-arr').textContent = `+${fmtShort(ushArr)}`;
+      document.getElementById('kpi-ush-deals').textContent = `${usDeals} Cross-Border Deals`;
+      document.getElementById('kpi-total-arr').textContent = fmtShort(total2027Arr);
+      document.getElementById('kpi-net-retained').textContent = `Net Retained: ${fmtShort(netRetained2027)}`;
+      document.getElementById('kpi-2028-arr').textContent = fmtShort(arr2028);
+      document.getElementById('kpi-2028-yoy').textContent = `+${yoyGrowthPct.toFixed(0)}% YoY Growth`;
+      document.getElementById('kpi-2029-arr').textContent = fmtShort(arr2029);
+      document.getElementById('kpi-2029-yoy').textContent = `+${yoyGrowthPct.toFixed(0)}% YoY Growth`;
+      document.getElementById('kpi-pipeline').textContent = fmtShort(activePipeline);
+      document.getElementById('kpi-winrate').textContent = `MQL→Close: ${winRatePct.toFixed(2)}%`;
+
+      // Update Output Table
+      const tbody = document.getElementById('funnel-output-tbody');
+      if (tbody) {
+        const rows = [
+          ['Target Accounts (Mexico ICP)', `${accounts} (${scale.toFixed(2)}x)`, fmtShort(accounts * mxAcvK * 1000)],
+          ['Annual MQLs (2027)', `${Math.round(mqls)}`, fmtShort(mqls * mxAcvK * 1000)],
+          ['Qualified SQLs', `${Math.round(sqls)}`, fmtShort(sqls * mxAcvK * 1000)],
+          ['Discovery Calls', `${Math.round(disc)}`, fmtShort(disc * mxAcvK * 1000)],
+          ['Clearlist / AI POCs', `${Math.round(pocs)}`, fmtShort(pocs * mxAcvK * 1000), true],
+          ['Formal Proposals', `${Math.round(props)}`, fmtShort(props * mxAcvK * 1000)],
+          ['Closed MX Enterprise Deals', `${closedMx.toFixed(1)} clients`, fmtShort(mxBaseArr)],
+          ['U.S. Hispanic Cross-Border', `${usDeals} deals @ $${usAcvK}k`, fmtShort(ushArr)],
+          ['Total 2027 Regional ARR', `${(closedMx + usDeals).toFixed(1)} total deals`, fmtShort(total2027Arr), true],
+          ['Projected 2028 Regional ARR', `+${yoyGrowthPct.toFixed(0)}% YoY (4 MX + LATAM/BR)`, fmtShort(arr2028)],
+          ['Projected 2029 Regional ARR', `+${yoyGrowthPct.toFixed(0)}% YoY Compounded`, fmtShort(arr2029), true]
+        ];
+
+        tbody.innerHTML = rows
+          .map(
+            ([label, count, val, highlight]) => `
+            <tr class="${highlight ? 'bg-accent-gold/15 font-bold text-accent-gold' : ''}">
+              <td class="py-2 px-3 font-sans font-semibold">${label}</td>
+              <td class="py-2 px-3 text-right">${count}</td>
+              <td class="py-2 px-3 text-right font-bold">${val}</td>
+            </tr>
+          `
+          )
+          .join('');
+      }
+
+      latestModelData = {
+        inputs: {
+          accounts,
+          mqls,
+          mqlSqlPct,
+          sqlDiscPct,
+          discPocPct,
+          pocPropPct,
+          propClosePct,
+          mxAcvK,
+          nrrPct,
+          churnPct,
+          usDeals,
+          usAcvK,
+          yoyGrowthPct
+        },
+        qtrArrK: [
+          Math.round((total2027Arr * 0.10) / 1000),
+          Math.round((total2027Arr * 0.31) / 1000),
+          Math.round((total2027Arr * 0.61) / 1000),
+          Math.round(total2027Arr / 1000)
+        ],
+        qtrPipeK: [
+          Math.round((activePipeline * 0.42) / 1000),
+          Math.round((activePipeline * 0.68) / 1000),
+          Math.round((activePipeline * 0.88) / 1000),
+          Math.round(activePipeline / 1000)
+        ],
+        multiYearM: [
+          Number((total2027Arr / 1_000_000).toFixed(2)),
+          Number((arr2028 / 1_000_000).toFixed(2)),
+          Number((arr2029 / 1_000_000).toFixed(2))
+        ],
+        mixK: [Math.round(mxBaseArr / 1000), Math.round(ushArr / 1000)]
+      };
+
+      refreshCharts();
+    }
+
+    function refreshCharts() {
+      if (!latestModelData) return;
+      const { qtrArrK, qtrPipeK, multiYearM, mixK } = latestModelData;
+
+      const cQtr = document.getElementById('canvasQtr');
+      const cMy = document.getElementById('canvasMultiYear');
+      const cMix = document.getElementById('canvasMix');
+      const cS8Scen = document.getElementById('canvasSlide8Scenarios');
+      const cS8Nrr = document.getElementById('canvasSlide8NrrCum');
+
+      const s8Data = computeThreeScenariosAndNrrCum(latestModelData.inputs);
+
+      if (typeof window.Chart === 'undefined') return;
+
+      const commonOptions = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'top',
+            labels: {
+              color: '#e2e8f0',
+              boxWidth: 12,
+              font: { family: 'Inter, sans-serif', size: 11, weight: '700' }
+            }
+          }
+        },
+        scales: {
+          x: {
+            ticks: { color: '#cbd5e1', font: { family: 'JetBrains Mono, monospace', size: 11 } },
+            grid: { color: 'rgba(255,255,255,0.06)' }
+          },
+          y: {
+            ticks: { color: '#cbd5e1', font: { family: 'JetBrains Mono, monospace', size: 11 } },
+            grid: { color: 'rgba(255,255,255,0.08)' }
+          }
+        }
+      };
+
+      if (cQtr) {
+        if (chartInstances.qtr) chartInstances.qtr.destroy();
+        chartInstances.qtr = new Chart(cQtr, {
+          type: 'bar',
+          data: {
+            labels: ['Q1 27', 'Q2 27', 'Q3 27', 'Q4 27'],
+            datasets: [
+              { label: 'Cum. ARR ($k)', data: qtrArrK, backgroundColor: '#facc15', borderRadius: 6 },
+              { label: 'Pipeline ($k)', data: qtrPipeK, backgroundColor: '#38bdf8', borderRadius: 6 }
+            ]
+          },
+          options: commonOptions
+        });
+      }
+
+      if (cMy) {
+        if (chartInstances.multiYear) chartInstances.multiYear.destroy();
+        chartInstances.multiYear = new Chart(cMy, {
+          type: 'bar',
+          data: {
+            labels: ['2027', '2028', '2029'],
+            datasets: [
+              {
+                label: 'Total Regional ARR ($M)',
+                data: multiYearM,
+                backgroundColor: ['#facc15', '#38bdf8', '#34d399'],
+                borderRadius: 6
+              }
+            ]
+          },
+          options: commonOptions
+        });
+      }
+
+      if (cMix) {
+        if (chartInstances.mix) chartInstances.mix.destroy();
+        chartInstances.mix = new Chart(cMix, {
+          type: 'doughnut',
+          data: {
+            labels: ['Mexico Base ($k)', 'U.S. Hispanic ($k)'],
+            datasets: [
+              {
+                data: mixK,
+                backgroundColor: ['#facc15', '#34d399'],
+                borderColor: '#0f1424',
+                borderWidth: 3
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: {
+                  color: '#e2e8f0',
+                  font: { family: 'Inter, sans-serif', size: 11, weight: '700' }
+                }
+              }
+            }
+          }
+        });
+      }
+
+      if (cS8Scen) {
+        if (chartInstances.s8Scenarios) chartInstances.s8Scenarios.destroy();
+        chartInstances.s8Scenarios = new Chart(cS8Scen, {
+          type: 'bar',
+          data: {
+            labels: ['2027', '2028', '2029'],
+            datasets: [
+              {
+                label: 'Conservative (80% YoY) $M',
+                data: [s8Data.scenarios.cons.y27M, s8Data.scenarios.cons.y28M, s8Data.scenarios.cons.y29M],
+                backgroundColor: '#f59e0b',
+                borderRadius: 6
+              },
+              {
+                label: 'Base Case (100% YoY) $M',
+                data: [s8Data.scenarios.base.y27M, s8Data.scenarios.base.y28M, s8Data.scenarios.base.y29M],
+                backgroundColor: '#facc15',
+                borderRadius: 6
+              },
+              {
+                label: 'Upside (120% YoY) $M',
+                data: [s8Data.scenarios.up.y27M, s8Data.scenarios.up.y28M, s8Data.scenarios.up.y29M],
+                backgroundColor: '#34d399',
+                borderRadius: 6
+              }
+            ]
+          },
+          options: commonOptions
+        });
+      }
+
+      if (cS8Nrr) {
+        if (chartInstances.s8NrrCum) chartInstances.s8NrrCum.destroy();
+        chartInstances.s8NrrCum = new Chart(cS8Nrr, {
+          type: 'bar',
+          data: {
+            labels: ['2027', '2028', '2029'],
+            datasets: [
+              {
+                label: 'Cumulative ARR ($M)',
+                data: s8Data.cumulativeArrM,
+                backgroundColor: '#38bdf8',
+                borderRadius: 6,
+                yAxisID: 'y'
+              },
+              {
+                label: 'NRR (%)',
+                data: s8Data.nrrSeries,
+                type: 'line',
+                borderColor: '#34d399',
+                backgroundColor: '#34d399',
+                borderWidth: 3,
+                pointRadius: 4,
+                yAxisID: 'y1'
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'top',
+                labels: {
+                  color: '#e2e8f0',
+                  boxWidth: 12,
+                  font: { family: 'Inter, sans-serif', size: 11, weight: '700' }
+                }
+              }
+            },
+            scales: {
+              x: {
+                ticks: { color: '#cbd5e1', font: { family: 'JetBrains Mono, monospace', size: 11 } },
+                grid: { color: 'rgba(255,255,255,0.06)' }
+              },
+              y: {
+                position: 'left',
+                ticks: { color: '#38bdf8', font: { family: 'JetBrains Mono, monospace', size: 11 } },
+                grid: { color: 'rgba(255,255,255,0.08)' }
+              },
+              y1: {
+                position: 'right',
+                min: 90,
+                max: 145,
+                ticks: { color: '#34d399', font: { family: 'JetBrains Mono, monospace', size: 11 } },
+                grid: { drawOnChartArea: false }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    // 5. RENDER TOP 20 NAMED ENTERPRISE ICPs TABLE
+    function renderTopIcpsTable() {
+      const tbody = document.getElementById('top-icps-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = TOP_20_ICPS.map(
+        (item, idx) => `
+          <tr class="hover:bg-white/5 transition-colors">
+            <td class="py-2 px-3 font-mono text-slate-400">${idx + 1}</td>
+            <td class="py-2 px-3 font-bold text-white">${item.name}</td>
+            <td class="py-2 px-3 text-slate-300">${item.hub}</td>
+            <td class="py-2 px-3 text-right font-mono font-bold text-accent-gold">${item.acv}</td>
+            <td class="py-2 px-3 text-slate-200">${item.wedge}</td>
+          </tr>
+        `
+      ).join('');
+    }
+
+    // 6. DRAGGABLE HORIZONTAL & VERTICAL SPLITTERS IN GTM SIMULATOR & SPLIT VIEW
+    function initSimSplitters() {
+      const mainWs = document.getElementById('main-workspace');
+      const deckSec = document.getElementById('deck-section');
+      const mainSplitHandle = document.getElementById('main-split-v-splitter');
+
+      if (mainWs && deckSec && mainSplitHandle) {
+        let draggingMainSplit = false;
+        let startMainX = 0;
+        let startDeckW = 0;
+
+        mainSplitHandle.addEventListener('mousedown', (e) => {
+          draggingMainSplit = true;
+          startMainX = e.clientX;
+          startDeckW = deckSec.getBoundingClientRect().width;
+          document.body.style.cursor = 'col-resize';
+        });
+
+        mainSplitHandle.addEventListener('dblclick', () => {
+          deckSec.style.width = '50%';
+          refreshCharts();
+        });
+
+        window.addEventListener('mousemove', (e) => {
+          if (!draggingMainSplit) return;
+          const totalW = mainWs.getBoundingClientRect().width;
+          if (totalW <= 0) return;
+          const nextPct = Math.max(32, Math.min(68, ((startDeckW + (e.clientX - startMainX)) / totalW) * 100));
+          deckSec.style.width = `${nextPct.toFixed(1)}%`;
+          refreshCharts();
+        });
+
+        window.addEventListener('mouseup', () => {
+          if (draggingMainSplit) {
+            draggingMainSplit = false;
+            document.body.style.cursor = '';
+          }
+        });
+      }
+
+      const hSplitter = document.getElementById('sim-h-splitter');
+      const topZone = document.getElementById('sim-top-zone');
+      const vSplitter = document.getElementById('sim-v-splitter');
+      const leftPane = document.getElementById('sim-left-pane');
+      const bottomWorkspace = document.getElementById('sim-bottom-workspace');
+
+      if (hSplitter && topZone) {
+        let draggingH = false;
+        let startY = 0;
+        let startH = 0;
+
+        hSplitter.addEventListener('mousedown', (e) => {
+          draggingH = true;
+          startY = e.clientY;
+          startH = topZone.getBoundingClientRect().height;
+          document.body.style.cursor = 'row-resize';
+        });
+
+        hSplitter.addEventListener('dblclick', () => {
+          topZone.style.maxHeight = '290px';
+        });
+
+        window.addEventListener('mousemove', (e) => {
+          if (!draggingH) return;
+          const nextH = Math.max(90, Math.min(460, startH + (e.clientY - startY)));
+          topZone.style.maxHeight = `${nextH}px`;
+        });
+
+        window.addEventListener('mouseup', () => {
+          if (draggingH) {
+            draggingH = false;
+            document.body.style.cursor = '';
+          }
+        });
+      }
+
+      if (vSplitter && leftPane && bottomWorkspace) {
+        let draggingV = false;
+        let startX = 0;
+        let startW = 0;
+
+        vSplitter.addEventListener('mousedown', (e) => {
+          draggingV = true;
+          startX = e.clientX;
+          startW = leftPane.getBoundingClientRect().width;
+          document.body.style.cursor = 'col-resize';
+        });
+
+        vSplitter.addEventListener('dblclick', () => {
+          leftPane.style.width = '39%';
+          refreshCharts();
+        });
+
+        window.addEventListener('mousemove', (e) => {
+          if (!draggingV) return;
+          const containerW = bottomWorkspace.getBoundingClientRect().width;
+          if (containerW <= 0) return;
+          const nextPct = Math.max(26, Math.min(62, ((startW + (e.clientX - startX)) / containerW) * 100));
+          leftPane.style.width = `${nextPct.toFixed(1)}%`;
+          refreshCharts();
+        });
+
+        window.addEventListener('mouseup', () => {
+          if (draggingV) {
+            draggingV = false;
+            document.body.style.cursor = '';
+          }
+        });
+      }
+    }
+
+    // 7. GLOBAL KEYBOARD & CLICK HANDLERS
+    document.addEventListener('click', (e) => {
+      closeFormulaPopover();
+      const vcModal = document.getElementById('popover-vertical-clients');
+      if (vcModal && e.target === vcModal) closeVerticalClientsPopover();
+      const nrrModal = document.getElementById('popover-nrr-cum');
+      if (nrrModal && e.target === nrrModal) closeNrrCumPopover();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeFormulaPopover();
+        closeVerticalClientsPopover();
+        closeNrrCumPopover();
+      } else if (currentView === 'deck' || currentView === 'split') {
+        if (e.key === 'ArrowRight') nextSlide();
+        if (e.key === 'ArrowLeft') prevSlide();
+      }
+    });
+
+    window.addEventListener('load', () => {
+      buildSlidePills();
+      renderTopIcpsTable();
+      applyScenario('base');
+      goToSlide(0);
+      initSimSplitters();
+    });
+  </script>
+</body>
+</html>
